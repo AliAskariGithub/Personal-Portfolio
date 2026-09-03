@@ -15,7 +15,7 @@ export default function BlogPostPage() {
 
   if (!post) {
     return (
-      <main className="pt-[160px] pb-20 px-5">
+      <main className="pt-[90px] sm:pt-[120px] lg:pt-[160px] pb-20 px-4 sm:px-6">
         <div className="max-w-[680px] mx-auto">
           <h1 className="font-poppins font-bold text-white text-3xl mb-4">Post not found</h1>
           <Link href="/blog" className="text-purple flex items-center gap-2">
@@ -27,7 +27,7 @@ export default function BlogPostPage() {
   }
 
   return (
-    <main className="pt-[160px] pb-20 px-5 lg:px-0">
+    <main className="pt-[90px] sm:pt-[120px] lg:pt-[160px] pb-20 px-4 sm:px-6 lg:px-0">
       <article className="max-w-[680px] mx-auto">
         <motion.div
           initial={{ opacity: 0 }}
@@ -161,7 +161,7 @@ export default function BlogPostPage() {
                 Twitter
               </a>
               <a
-                href="https://www.linkedin.com/in/ali-askari-355257308"
+                href="https://www.linkedin.com/in/ali-askari-dev"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-purple text-sm hover:underline"

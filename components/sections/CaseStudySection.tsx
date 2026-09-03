@@ -5,6 +5,7 @@ import { ExternalLink, Zap, Cpu, TrendingUp, GitHub, ArrowUpRight } from 'react-
 import Image from 'next/image';
 import Link from 'next/link';
 import { caseStudies } from '@/data/caseStudies';
+import SectionHeading from '@/components/SectionHeading';
 
 export default function CaseStudySection() {
   const featuredCaseStudy = caseStudies[0]; // Digital FTE
@@ -12,18 +13,16 @@ export default function CaseStudySection() {
   return (
     <motion.section
       id="case-studies"
-      className="mb-28 pt-[80px]"
+      className="mb-16 sm:mb-20 md:mb-28 pt-12 sm:pt-16 md:pt-[80px]"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
     >
       <div className="flex items-center justify-between mb-6">
-        <h2 className="font-poppins font-bold text-white uppercase" style={{ fontSize: 'clamp(36px, 5vw, 72px)', letterSpacing: '-0.03em' }}>
-          CASE STUDY
-        </h2>
+        <SectionHeading className="mb-0">CASE STUDY</SectionHeading>
         <Link
           href="/case-studies"
-          className="flex items-center gap-1 text-purple text-sm font-medium hover:underline"
+          className="flex items-center gap-1 text-purple text-sm font-medium hover:underline flex-shrink-0 ml-4"
         >
           Explore <ArrowUpRight size={14} />
         </Link>

@@ -64,6 +64,15 @@ export const projects: Project[] = [
     gallery: Array.from({ length: 16 }, (_, i) => `/Graphic_Portfolio/Social_Media/SOCIAL_MEDIAs-${String(i + 1).padStart(2, '0')}.png`),
   },
   {
+    title: "Career House Schooling System",
+    description: "Complete brand identity system for Career House Schooling System",
+    longDescription: "Professional branding project including logo design, brand guidelines, color palettes, typography systems, and complete visual identity package for Career House Schooling System.",
+    image: "/School.png",
+    href: "https://careerhouseschoolingsystem.vercel.app/",
+    tags: ["Next.js","FastAPI","RAG","Education"],
+    category: 'development',
+  },
+  {
     title: "Quizzey App",
     description: "Interactive quiz experience for web dev knowledge",
     longDescription: "A quiz web application to test web dev knowledge with multiple-choice quizzes and results tracking.",
@@ -78,7 +87,8 @@ export const projects: Project[] = [
     longDescription: "Founded and lead a 5-person digital agency delivering web development, branding, SEO, digital marketing, and video editing for small businesses.",
     image: "https://framerusercontent.com/images/tRZviFpeGXyuMVmVqGj8O1XPpo.webp",
     href: "https://www.nexugemagency.com",
-    tags: ["Web Dev", "Branding", "SEO"],
+    tags: ["Next.js", "Tailwind CSS", "Branding"],
+    featured: true,
     category: 'development',
   },
   {

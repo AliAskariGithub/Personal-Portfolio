@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { ChevronDown } from 'react-feather';
 import { faqs } from '@/data/faq';
+import SectionHeading from '@/components/SectionHeading';
 
 function FAQItem({ question, answer, isOpen, onClick }: {
   question: string;
@@ -61,14 +62,12 @@ export default function FAQSection() {
   return (
     <motion.section
       id="faq"
-      className="mb-28 pt-[80px]"
+      className="mb-16 sm:mb-20 md:mb-28 pt-12 sm:pt-16 md:pt-[80px]"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
     >
-      <h2 className="font-poppins font-bold text-white uppercase mb-8" style={{ fontSize: 'clamp(36px, 5vw, 72px)', letterSpacing: '-0.03em' }}>
-        FREQUENTLY ASKED
-      </h2>
+      <SectionHeading className="mb-8">FREQUENTLY ASKED</SectionHeading>
 
       <div className="max-w-2xl">
         {faqs.map((faq, index) => (

@@ -11,15 +11,26 @@
 
 html {
   scroll-behavior: smooth;
+  /* Enable iOS momentum scrolling */
+  -webkit-overflow-scrolling: touch;
 }
 
 body {
   color: #ffffff;
   background: #151312;
   font-family: 'Poppins', sans-serif;
+  /* Prevent horizontal overflow on small screens */
+  overflow-x: hidden;
 }
 
-/* Custom Scrollbar for Gallery */
+/* ---- Safe Area Support (notched iPhones) ---- */
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ---- Custom Scrollbar for Gallery ---- */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
@@ -78,5 +89,16 @@ body {
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Extra small breakpoint utility classes */
+  @media (min-width: 480px) {
+    .xs\:block { display: block; }
+    .xs\:flex { display: flex; }
+    .xs\:flex-row { flex-direction: row; }
+    .xs\:hidden { display: none; }
+    .xs\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .xs\:w-\[180px\] { width: 180px; }
+    .xs\:h-\[220px\] { height: 220px; }
   }
 }

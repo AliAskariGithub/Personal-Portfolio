@@ -63,11 +63,14 @@ export default function ContactForm() {
     }
   };
 
+  const inputClass =
+    'w-full focus:outline-none focus:ring-2 focus:ring-purple/50 focus:border-purple transition-all';
+
   const inputStyle = {
     background: 'rgba(182,180,189,0.20)',
-    border: 'none',
-    height: '40px',
-    padding: '12px',
+    border: '1px solid transparent',
+    minHeight: '48px',
+    padding: '12px 14px',
     borderRadius: '8px',
     color: 'white',
     fontSize: '14px',
@@ -86,13 +89,13 @@ export default function ContactForm() {
   return (
     <motion.form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-5"
+      className="flex flex-col gap-4 sm:gap-5"
       initial={{ opacity: 0, y: 36, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.35 }}
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="flex gap-5 flex-col sm:flex-row">
+      <div className="flex gap-4 sm:gap-5 flex-col sm:flex-row">
         <div className="flex-1">
           <label htmlFor="name" style={labelStyle}>Name</label>
           <input
@@ -102,7 +105,7 @@ export default function ContactForm() {
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             style={inputStyle}
-            className="w-full focus:outline-none focus:border focus:border-purple"
+            className={inputClass}
             placeholder="Your name"
           />
         </div>
@@ -115,7 +118,7 @@ export default function ContactForm() {
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             style={inputStyle}
-            className="w-full focus:outline-none focus:border focus:border-purple"
+            className={inputClass}
             placeholder="your@email.com"
           />
         </div>
@@ -128,8 +131,8 @@ export default function ContactForm() {
           required
           value={formData.reason}
           onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
-          style={inputStyle}
-          className="w-full h-auto focus:outline-none focus:border focus:border-purple"
+          style={{ ...inputStyle, height: 'auto' }}
+          className={inputClass}
         >
           <option className='text-white/45 hover:text-white bg-bg transition-all duration-150' value="">Looking for...</option>
           <option className='text-white/45 hover:text-white bg-bg transition-all duration-150' value="web-development">web development</option>
@@ -148,8 +151,8 @@ export default function ContactForm() {
           required
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          style={{ ...inputStyle, height: '100px', minHeight: '100px', resize: 'vertical' }}
-          className="w-full focus:outline-none focus:border focus:border-purple"
+          style={{ ...inputStyle, minHeight: '110px', resize: 'vertical' }}
+          className={inputClass}
           placeholder="Tell me about your project..."
         />
       </div>
@@ -157,7 +160,7 @@ export default function ContactForm() {
       <motion.button
         type="submit"
         disabled={status === 'loading'}
-        className="w-full h-10 rounded-lg font-satoshi font-bold text-sm text-white transition-colors"
+        className="w-full min-h-[48px] rounded-lg font-poppins font-bold text-sm text-white transition-colors disabled:opacity-70"
         style={{ background: status === 'success' ? '#22c55e' : status === 'error' ? '#ef4444' : '#9D4CCC' }}
         whileHover={{ y: -3, scale: 1.03 }}
         whileTap={{ scale: 0.96 }}

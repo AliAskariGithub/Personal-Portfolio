@@ -27,13 +27,12 @@ export default function JobCard({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="block group py-6 border-b relative"
+      className="block group py-5 sm:py-6 border-b relative"
       style={{ borderColor: 'rgba(255,255,255,0.07)' }}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ delay: index * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ x: 8 }}
     >
       {/* Left accent line on hover */}
       <motion.div
@@ -44,19 +43,19 @@ export default function JobCard({
 
       <div className="pl-4">
         {/* Header */}
-        <div className="flex items-start justify-between mb-2">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <Briefcase size={14} className="text-purple" />
-              <h3 className="font-poppins font-semibold text-white text-lg group-hover:text-purple transition-colors">
+        <div className="flex items-start justify-between gap-3 mb-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 mb-1 flex-wrap">
+              <Briefcase size={14} className="text-purple flex-shrink-0" />
+              <h3 className="font-poppins font-semibold text-white text-base sm:text-lg group-hover:text-purple transition-colors">
                 {role}
               </h3>
             </div>
             <p className="font-poppins font-medium text-purple text-sm">{company}</p>
           </div>
-          <div className="flex items-center gap-1 text-xs" style={{ color: '#6a6b6e' }}>
+          <div className="flex items-center gap-1 text-xs flex-shrink-0" style={{ color: '#6a6b6e' }}>
             <Calendar size={12} />
-            <span>{date}</span>
+            <span className="whitespace-nowrap">{date}</span>
           </div>
         </div>
 

@@ -7,7 +7,7 @@ import Image from 'next/image';
 const socialLinks = [
   { icon: GitHub, href: 'https://github.com/AliAskariGithub', label: 'GitHub', color: '#6a6b6e' },
   { icon: Twitter, href: 'https://x.com/Syed_Ali_Askari', label: 'Twitter', color: '#1DA1F2' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/ali-askari-355257308', label: 'LinkedIn', color: '#0A66C2' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/ali-askari-dev', label: 'LinkedIn', color: '#0A66C2' },
   { icon: Mail, href: 'mailto:syedaliaskrizaidi1@gmail.com', label: 'Email', color: '#9D4CCC' },
 ];
 
@@ -43,9 +43,9 @@ export default function StickyProfile() {
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 2 }}
       />
 
-      {/* Profile photo - Responsive */}
+      {/* Profile photo - Responsive with better mobile sizing */}
       <motion.div
-        className="relative w-[180px] h-[220px] sm:w-[240px] sm:h-[300px] rounded-2xl overflow-hidden mb-3 sm:mb-4"
+        className="relative w-[140px] h-[175px] xs:w-[180px] xs:h-[220px] sm:w-[220px] sm:h-[275px] rounded-2xl overflow-hidden mb-3 sm:mb-4"
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.6 }}
@@ -63,15 +63,15 @@ export default function StickyProfile() {
       </motion.div>
 
       {/* Name */}
-      <motion.h1
+      <motion.h2
         className="font-poppins font-bold text-black text-center mb-1"
-        style={{ fontSize: 'clamp(24px, 5vw, 32px)' }}
+        style={{ fontSize: 'clamp(22px, 4vw, 32px)' }}
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.6, duration: 0.5 }}
       >
         Ali Askari
-      </motion.h1>
+      </motion.h2>
 
       {/* Role badges */}
       <motion.div
@@ -91,7 +91,7 @@ export default function StickyProfile() {
       {/* Bio */}
       <motion.p
         className="font-poppins font-medium text-center mb-3 sm:mb-4 px-2"
-        style={{ color: '#6a6b6e', fontSize: 'clamp(12px, 2.5vw, 14px)', maxWidth: '280px', lineHeight: 1.6 }}
+        style={{ color: '#6a6b6e', fontSize: 'clamp(11px, 2vw, 14px)', maxWidth: '280px', lineHeight: 1.6 }}
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.8, duration: 0.5 }}
@@ -107,7 +107,7 @@ export default function StickyProfile() {
         animate={{ opacity: 1 }}
         transition={{ delay: 0.9, duration: 0.5 }}
       >
-        <MapPin size={14} className="text-purple" />
+        <MapPin size={14} className="text-purple flex-shrink-0" />
         <span className="font-poppins text-xs sm:text-sm">Karachi, Pakistan</span>
       </motion.div>
 

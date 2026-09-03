@@ -5,6 +5,7 @@ import { Award, Star, Users, ArrowUpRight } from 'react-feather';
 import Link from 'next/link';
 import { achievements } from '@/data/achievements';
 import { FaCertificate } from 'react-icons/fa';
+import SectionHeading from '@/components/SectionHeading';
 
 const iconMap = {
   award: Award,
@@ -17,18 +18,16 @@ export default function AchievementsSection() {
   return (
     <motion.section
       id="achievements"
-      className="mb-28 pt-[80px]"
+      className="mb-16 sm:mb-20 md:mb-28 pt-12 sm:pt-16 md:pt-[80px]"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
     >
       <div className="flex items-center justify-between mb-8">
-        <h2 className="font-poppins font-bold text-white uppercase" style={{ fontSize: 'clamp(36px, 5vw, 72px)', letterSpacing: '-0.03em' }}>
-          ACHIEVEMENTS
-        </h2>
+        <SectionHeading className="mb-0">ACHIEVEMENTS</SectionHeading>
         <Link
           href="/achievements"
-          className="flex items-center gap-1 text-purple text-sm font-medium hover:underline"
+          className="flex items-center gap-1 text-purple text-sm font-medium hover:underline flex-shrink-0 ml-4"
         >
           Know more <ArrowUpRight size={14} />
         </Link>

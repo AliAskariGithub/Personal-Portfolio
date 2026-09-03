@@ -126,7 +126,7 @@ export const tools: Tool[] = [
   {
     title: "JWT Auth",
     description: "Secure authentication",
-    logo: "https://jwt.io/img/favicon-32x32.png",
+    logo: "/icons/tools/jwt.svg",
     href: "https://jwt.io/",
     category: "backend",
     proficiency: 10,
@@ -134,7 +134,7 @@ export const tools: Tool[] = [
   {
     title: "Better Auth",
     description: "Modern authentication solution",
-    logo: "https://www.better-auth.com/favicon.ico",
+    logo: "/icons/tools/better-auth.svg",
     href: "https://www.better-auth.com/",
     category: "backend",
     proficiency: 10,
@@ -152,8 +152,8 @@ export const tools: Tool[] = [
   {
     title: "Neon",
     description: "Serverless PostgreSQL",
-    logo: "https://neon.com/favicon.ico",
-    href: "https://neon.com/",
+    logo: "/icons/tools/neon.svg",
+    href: "https://neon.tech/",
     category: "database",
     proficiency: 10,
   },
@@ -186,7 +186,7 @@ export const tools: Tool[] = [
   {
     title: "OpenAI API",
     description: "GPT-4, DALL-E, Embeddings",
-    logo: "https://openai.com/favicon.ico",
+    logo: "/icons/tools/openai.svg",
     href: "https://openai.com/",
     category: "ai",
     proficiency: 10,
@@ -194,7 +194,7 @@ export const tools: Tool[] = [
   {
     title: "LangChain",
     description: "LLM application framework",
-    logo: "https://www.langchain.com/favicon.ico",
+    logo: "/icons/tools/langchain.svg",
     href: "https://www.langchain.com/",
     category: "ai",
     proficiency: 10,
@@ -218,7 +218,7 @@ export const tools: Tool[] = [
   {
     title: "MCP Agents",
     description: "Model Context Protocol agents",
-    logo: "https://modelcontextprotocol.io/favicon.ico",
+    logo: "/icons/tools/mcp.svg",
     href: "https://modelcontextprotocol.io/",
     category: "ai",
     proficiency: 10,
@@ -226,7 +226,7 @@ export const tools: Tool[] = [
   {
     title: "Prompt Engineering",
     description: "LLM prompt optimization",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chatbot/chatbot-original.svg",
+    logo: "/icons/tools/prompt-engineering.svg",
     href: "https://www.promptingguide.ai/",
     category: "ai",
     proficiency: 10,
@@ -234,7 +234,7 @@ export const tools: Tool[] = [
   {
     title: "Context Engineering",
     description: "LLM context optimization",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chatbot/chatbot-original.svg",
+    logo: "/icons/tools/context-engineering.svg",
     href: "https://www.contextguide.ai/",
     category: "ai",
     proficiency: 10,
@@ -276,7 +276,7 @@ export const tools: Tool[] = [
   {
     title: "Adobe InDesign",
     description: "Layout & typography",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/indesign/indesign-plain.svg",
+    logo: "/icons/tools/indesign.svg",
     href: "https://www.adobe.com/products/indesign.html",
     category: "design",
     proficiency: 10,

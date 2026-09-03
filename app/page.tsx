@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import {
   Star, Send,
   Users, Award, ArrowUpRight,
-  Coffee, Download
+  Coffee
 } from 'react-feather';
 import StickyProfile from '@/components/StickyProfile';
 import SectionHeading from '@/components/SectionHeading';
@@ -14,6 +14,7 @@ import ToolCard from '@/components/ToolCard';
 import BlogCard from '@/components/BlogCard';
 import ContactForm from '@/components/ContactForm';
 import Footer from '@/components/Footer';
+import HeroDownloadButton from '@/components/HeroDownloadButton';
 
 // New sections
 import AboutSection from '@/components/sections/AboutSection';
@@ -31,8 +32,8 @@ import { blogPosts } from '@/data/blog';
 
 export default function Home() {
   return (
-    <main className="pt-[160px] pb-20 px-5 lg:px-0">
-      <div className="max-w-[1140px] mx-auto flex gap-[100px] flex-col lg:flex-row">
+    <main className="pt-[90px] sm:pt-[120px] lg:pt-[160px] pb-20 px-4 sm:px-6 lg:px-0">
+      <div className="max-w-[1140px] mx-auto flex gap-8 md:gap-12 lg:gap-[80px] flex-col lg:flex-row">
         {/* Profile - Desktop sticky, mobile full-width */}
         <aside className="w-full lg:w-[344px] flex-shrink-0">
           <div className="lg:sticky lg:top-10">
@@ -41,10 +42,10 @@ export default function Home() {
         </aside>
 
         {/* Main content */}
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 flex flex-col min-w-0">
           {/* Hero Section */}
           <motion.section
-            className="mb-28"
+            className="mb-16 sm:mb-20 md:mb-28"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5 }}
@@ -64,12 +65,12 @@ export default function Home() {
               <span className="font-inter text-sm text-purple">Available for work</span>
             </motion.div>
 
-            {/* Main heading with LetterReveal */}
+            {/* Main heading */}
             <div className="mb-6">
               <motion.h1
                 className="font-poppins font-bold text-white uppercase leading-tight"
                 style={{
-                  fontSize: 'clamp(48px, 7vw, 96px)',
+                  fontSize: 'clamp(36px, 8vw, 96px)',
                   letterSpacing: '-0.04em',
                 }}
                 initial={{ opacity: 0, y: 50 }}
@@ -81,7 +82,7 @@ export default function Home() {
               <motion.h1
                 className="font-poppins font-bold text-purple uppercase leading-tight"
                 style={{
-                  fontSize: 'clamp(48px, 7vw, 96px)',
+                  fontSize: 'clamp(36px, 8vw, 96px)',
                   letterSpacing: '-0.04em',
                 }}
                 initial={{ opacity: 0, y: 50 }}
@@ -94,8 +95,8 @@ export default function Home() {
 
             {/* Description */}
             <motion.p
-              className="font-poppins mb-10 max-w-lg"
-              style={{ color: '#998f8f', fontSize: '18px', lineHeight: 1.7 }}
+              className="font-poppins mb-8 sm:mb-10 max-w-lg"
+              style={{ color: '#998f8f', fontSize: 'clamp(15px, 2.5vw, 18px)', lineHeight: 1.7 }}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
@@ -106,9 +107,9 @@ export default function Home() {
               <span className="text-white font-semibold"> creative digital brands</span>.
             </motion.p>
 
-            {/* Stats with NumberTicker */}
+            {/* Stats */}
             <motion.div
-              className="flex gap-8 mb-12 flex-wrap"
+              className="flex gap-4 sm:gap-8 mb-10 sm:mb-12 flex-wrap"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7, duration: 0.5 }}
@@ -127,94 +128,67 @@ export default function Home() {
                   transition={{ delay: 0.8 + i * 0.1, duration: 0.4 }}
                   whileHover={{ scale: 1.05, y: -3 }}
                 >
-                  <stat.icon size={16} className="text-purple" />
-                  <span className="font-poppins font-bold text-white text-xl">
+                  <stat.icon size={16} className="text-purple flex-shrink-0" />
+                  <span className="font-poppins font-bold text-white text-lg sm:text-xl">
                     {stat.value}{stat.suffix}
                   </span>
-                  <span className="font-poppins text-xs uppercase" style={{ color: '#6a6b6e' }}>
+                  <span className="font-poppins text-xs uppercase hidden xs:block" style={{ color: '#6a6b6e' }}>
                     {stat.label}
                   </span>
                 </motion.div>
               ))}
             </motion.div>
 
-            {/* Action Buttons - Download Resume & Graphic Portfolio */}
-            <div className="flex gap-5 flex-col sm:flex-row">
-              <motion.a
+            {/* Action Buttons */}
+            <div className="flex gap-3 sm:gap-5 flex-col xs:flex-row sm:flex-row">
+              <HeroDownloadButton
                 href="/resume.pdf"
-                download
-                className="group flex items-center justify-center gap-3 p-4 rounded-xl flex-1 relative overflow-hidden border-2 border-purple"
-                style={{ background: 'transparent' }}
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -6, scale: 1.02, background: 'rgba(157,76,204,0.1)' }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <Download size={22} className="text-purple relative z-10" />
-                <span className="font-poppins font-semibold text-purple text-base relative z-10">
-                  Download Resume
-                </span>
-              </motion.a>
+                downloadFilename="Ali_Askari_Resume.pdf"
+                label="Download Resume"
+                completedLabel="Resume Downloaded ✓"
+                variant="outline"
+                initialX={-50}
+                delay={1}
+              />
 
-              <motion.a
+              <HeroDownloadButton
                 href="/Portfolio - Graphics.pdf"
-                download="Ali_Askari_Graphic_Portfolio.pdf"
-                className="group flex items-center justify-center gap-3 p-4 rounded-xl flex-1 relative overflow-hidden"
-                style={{ background: '#9D4CCC', boxShadow: 'var(--shadow-card)' }}
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -6, scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                {/* Animated background pattern */}
-                <motion.div
-                  className="absolute inset-0 opacity-20"
-                  style={{
-                    background: 'radial-gradient(circle at 70% 50%, rgba(255,255,255,0.3) 0%, transparent 50%)'
-                  }}
-                  animate={{
-                    x: [0, -10, 0],
-                    opacity: [0.2, 0.3, 0.2]
-                  }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                />
-
-                <Download size={22} className="relative z-10" />
-                <span className="font-poppins font-semibold text-white text-base relative z-10">
-                  Graphic Portfolio
-                </span>
-              </motion.a>
+                downloadFilename="Ali_Askari_Graphic_Portfolio.pdf"
+                label="Graphic Portfolio"
+                completedLabel="Portfolio Downloaded ✓"
+                variant="filled"
+                initialX={50}
+                delay={1.1}
+              />
             </div>
           </motion.section>
 
-          {/* 1. About Section - After Hero, before Featured Projects */}
+          {/* 1. About Section */}
           <AboutSection />
 
           {/* Web Development Projects Section */}
-          <section id="projects" className="mb-28 pt-[80px]">
+          <section id="projects" className="mb-16 sm:mb-20 md:mb-28 pt-12 sm:pt-16 md:pt-[80px]">
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-100px" }}
             >
               <div className="flex items-center justify-between mb-6">
-                <SectionHeading>WEB DEVELOPMENT</SectionHeading>
+                <SectionHeading className="mb-0">WEB DEVELOPMENT</SectionHeading>
                 <motion.a
                   href="/projects"
-                  className="flex items-center gap-1 text-purple text-sm font-medium hover:underline"
+                  className="flex items-center gap-1 text-purple text-sm font-medium hover:underline flex-shrink-0 ml-4"
                   whileHover={{ x: 3 }}
                 >
                   View all <ArrowUpRight size={14} />
                 </motion.a>
               </div>
-              <p className="font-poppins mb-8 max-w-2xl" style={{ color: '#998f8f', fontSize: '16px', lineHeight: 1.7 }}>
+              <p className="font-poppins mb-8 max-w-2xl" style={{ color: '#998f8f', fontSize: 'clamp(14px, 2vw, 16px)', lineHeight: 1.7 }}>
                 Full-stack applications, AI-powered tools, and intelligent automation systems built with modern technologies.
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {projects.filter(p => p.featured && p.category === 'development').map((project, index) => (
                 <ProjectCard key={project.title} {...project} index={index} />
               ))}
@@ -222,49 +196,49 @@ export default function Home() {
           </section>
 
           {/* Graphic Design Projects Section */}
-          <section id="graphic-portfolio" className="mb-28 pt-[80px]">
+          <section id="graphic-portfolio" className="mb-16 sm:mb-20 md:mb-28 pt-12 sm:pt-16 md:pt-[80px]">
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-100px" }}
             >
               <div className="flex items-center justify-between mb-6">
-                <SectionHeading>GRAPHIC DESIGN</SectionHeading>
+                <SectionHeading className="mb-0">GRAPHIC DESIGN</SectionHeading>
                 <motion.a
                   href="/projects"
-                  className="flex items-center gap-1 text-purple text-sm font-medium hover:underline"
+                  className="flex items-center gap-1 text-purple text-sm font-medium hover:underline flex-shrink-0 ml-4"
                   whileHover={{ x: 3 }}
                 >
                   View all <ArrowUpRight size={14} />
                 </motion.a>
               </div>
-              <p className="font-poppins mb-8 max-w-2xl" style={{ color: '#998f8f', fontSize: '16px', lineHeight: 1.7 }}>
+              <p className="font-poppins mb-8 max-w-2xl" style={{ color: '#998f8f', fontSize: 'clamp(14px, 2vw, 16px)', lineHeight: 1.7 }}>
                 Brand identities, logo designs, and social media graphics crafted for diverse clients and industries.
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               {projects.filter(p => p.featured && p.category === 'design').map((project, index) => (
                 <ProjectCard key={project.title} {...project} index={index} />
               ))}
             </div>
           </section>
 
-          {/* 2. Case Study Spotlight - After Featured Projects */}
+          {/* 2. Case Study Spotlight */}
           <CaseStudySection />
 
           {/* Experience Section */}
-          <section id="experience" className="mb-28 pt-[80px]">
+          <section id="experience" className="mb-16 sm:mb-20 md:mb-28 pt-12 sm:pt-16 md:pt-[80px]">
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-100px" }}
             >
               <div className="flex items-center justify-between mb-6">
-                <SectionHeading>MY EXPERIENCE</SectionHeading>
+                <SectionHeading className="mb-0">MY EXPERIENCE</SectionHeading>
                 <motion.a
                   href="/experience"
-                  className="flex items-center gap-1 text-purple text-sm font-medium hover:underline"
+                  className="flex items-center gap-1 text-purple text-sm font-medium hover:underline flex-shrink-0 ml-4"
                   whileHover={{ x: 3 }}
                 >
                   Full timeline <ArrowUpRight size={14} />
@@ -279,21 +253,21 @@ export default function Home() {
             </div>
           </section>
 
-          {/* 3. Achievements Section - After Experience */}
+          {/* 3. Achievements Section */}
           <AchievementsSection />
 
           {/* Tech Stack Section */}
-          <section id="tools" className="mb-28 pt-[80px]">
+          <section id="tools" className="mb-16 sm:mb-20 md:mb-28 pt-12 sm:pt-16 md:pt-[80px]">
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-100px" }}
             >
               <div className="flex items-center justify-between mb-6">
-                <SectionHeading>CORE TOOLS</SectionHeading>
+                <SectionHeading className="mb-0">CORE TOOLS</SectionHeading>
                 <motion.a
                   href="/tools"
-                  className="flex items-center gap-1 text-purple text-sm font-medium hover:underline"
+                  className="flex items-center gap-1 text-purple text-sm font-medium hover:underline flex-shrink-0 ml-4"
                   whileHover={{ x: 3 }}
                 >
                   View all <ArrowUpRight size={14} />
@@ -301,28 +275,28 @@ export default function Home() {
               </div>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {tools.slice(0, 6).map((tool, index) => (
                 <ToolCard key={tool.title} {...tool} index={index} />
               ))}
             </div>
           </section>
 
-          {/* 4. Testimonials Section - After Core Tools */}
+          {/* 4. Testimonials Section */}
           <TestimonialsSection />
 
           {/* Blog Section */}
-          <section id="blog" className="mb-28 pt-[80px]">
+          <section id="blog" className="mb-16 sm:mb-20 md:mb-28 pt-12 sm:pt-16 md:pt-[80px]">
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-100px" }}
             >
               <div className="flex items-center justify-between mb-6">
-                <SectionHeading>CONTENT & INSIGHTS</SectionHeading>
+                <SectionHeading className="mb-0">CONTENT &amp; INSIGHTS</SectionHeading>
                 <motion.a
                   href="/blog"
-                  className="flex items-center gap-1 text-purple text-sm font-medium hover:underline"
+                  className="flex items-center gap-1 text-purple text-sm font-medium hover:underline flex-shrink-0 ml-4"
                   whileHover={{ x: 3 }}
                 >
                   All posts <ArrowUpRight size={14} />
@@ -337,25 +311,25 @@ export default function Home() {
             </div>
           </section>
 
-          {/* 5. NexuGem Agency Section - After Blog */}
+          {/* 5. NexuGem Agency Section */}
           <NexuGemSection />
 
-          {/* 6. FAQ Section - Before Contact */}
+          {/* 6. FAQ Section */}
           <FAQSection />
 
           {/* Contact Section */}
-          <section id="contact" className="mb-16 pt-[80px]">
+          <section id="contact" className="mb-16 pt-12 sm:pt-16 md:pt-[80px]">
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-100px" }}
             >
-              <SectionHeading>LET&apos;S BUILD TOGETHER</SectionHeading>
+              <SectionHeading className="mb-6 sm:mb-8">LET&apos;S BUILD TOGETHER</SectionHeading>
             </motion.div>
 
             <motion.p
               className="font-poppins mb-8 max-w-lg"
-              style={{ color: '#998f8f', fontSize: '16px', lineHeight: 1.7 }}
+              style={{ color: '#998f8f', fontSize: 'clamp(14px, 2vw, 16px)', lineHeight: 1.7 }}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

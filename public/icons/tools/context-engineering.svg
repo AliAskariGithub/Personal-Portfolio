@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" rx="20" fill="#0C1524"/>
+  <defs>
+    <linearGradient id="ctxGrad" x1="0" y1="0" x2="100" y2="100">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <!-- Multi-layer Context stack -->
+  <g transform="translate(15, 18) scale(0.7)">
+    <!-- Layer 3 (Bottom) -->
+    <path d="M50 82 L15 62 L50 42 L85 62 Z" fill="#1E293B" stroke="#334155" stroke-width="2"/>
+    <path d="M15 62 V70 L50 90 L85 70 V62 L50 82 Z" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+    <!-- Layer 2 (Middle) -->
+    <path d="M50 56 L15 36 L50 16 L85 36 Z" fill="rgba(56, 189, 248, 0.25)" stroke="#38BDF8" stroke-width="2"/>
+    <path d="M15 36 V44 L50 64 L85 44 V36 L50 56 Z" fill="rgba(56, 189, 248, 0.4)" stroke="#38BDF8" stroke-width="2"/>
+    <!-- Layer 1 (Top Floating Token) -->
+    <path d="M50 32 L22 17 L50 2 L78 17 Z" fill="url(#ctxGrad)" stroke="#FFFFFF" stroke-width="2"/>
+  </g>
+  <!-- Data node pulses -->
+  <circle cx="28" cy="72" r="3" fill="#38BDF8"/>
+  <circle cx="72" cy="72" r="3" fill="#818CF8"/>
+  <circle cx="50" cy="85" r="3" fill="#C084FC"/>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" rx="20" fill="#14111E"/>
+  <defs>
+    <linearGradient id="promptGrad" x1="0" y1="0" x2="100" y2="100">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="100%" stop-color="#9D4CCC"/>
+    </linearGradient>
+  </defs>
+  <!-- Terminal Prompt Window -->
+  <rect x="18" y="22" width="64" height="56" rx="10" fill="#201A30" stroke="rgba(157,76,204,0.3)" stroke-width="2"/>
+  <!-- Window dots -->
+  <circle cx="28" cy="32" r="3" fill="#EF4444"/>
+  <circle cx="37" cy="32" r="3" fill="#F59E0B"/>
+  <circle cx="46" cy="32" r="3" fill="#10B981"/>
+  <!-- Command prompt >_ -->
+  <path d="M28 46 L38 53 L28 60" stroke="url(#promptGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="43" y1="60" x2="55" y2="60" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <!-- Sparkle stars -->
+  <path d="M68 36 L70 41 L75 43 L70 45 L68 50 L66 45 L61 43 L66 41 Z" fill="#FBBF24"/>
+  <path d="M72 58 L73 61 L76 62 L73 63 L72 66 L71 63 L68 62 L71 61 Z" fill="#C084FC"/>
+</svg>

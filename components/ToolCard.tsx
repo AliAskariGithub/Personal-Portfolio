@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { useState } from 'react';
 
 interface ToolCardProps {
   title: string;
@@ -20,6 +21,8 @@ export default function ToolCard({
   proficiency = 10,
   index = 0
 }: ToolCardProps) {
+  const [hasError, setHasError] = useState(false);
+
   return (
     <motion.a
       href={href}
@@ -43,17 +46,32 @@ export default function ToolCard({
       <div className="flex items-start gap-4">
         {/* Logo */}
         <motion.div
-          className="relative w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden"
+          className="relative w-12 h-12 flex-shrink-0 rounded-lg overflow-hidden flex items-center justify-center"
           style={{ background: 'rgba(255,255,255,0.05)' }}
           whileHover={{ rotate: 10, scale: 1.1 }}
           transition={{ type: "spring", stiffness: 300 }}
         >
-          <Image
-            src={logo}
-            alt={title}
-            fill
-            className="object-contain p-2"
-          />
+          {!hasError ? (
+            <Image
+              src={logo}
+              alt={title}
+              fill
+              className="object-contain p-2"
+              onError={() => setHasError(true)}
+              unoptimized={logo.endsWith('.svg')}
+            />
+          ) : (
+            <div
+              className="w-full h-full flex items-center justify-center rounded-lg font-mono font-bold text-xs"
+              style={{
+                background: 'linear-gradient(135deg, rgba(157,76,204,0.3), rgba(120,50,170,0.15))',
+                color: '#c47ef5',
+                border: '1px solid rgba(157,76,204,0.3)',
+              }}
+            >
+              {title.slice(0, 2).toUpperCase()}
+            </div>
+          )}
         </motion.div>
 
         {/* Content */}

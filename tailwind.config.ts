@@ -20,6 +20,9 @@ const config: Config = {
         satoshi: ['Satoshi', 'sans-serif'],
         inter: ['Inter', 'sans-serif'],
       },
+      screens: {
+        xs: '480px',
+      },
       maxWidth: {
         content: '1140px',
       },

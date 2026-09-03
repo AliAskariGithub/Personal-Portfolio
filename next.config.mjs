@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Fix Windows race condition where parallel workers read .next/server too early
+  experimental: {
+    workerThreads: false,
+    cpus: 1,
+  },
+
   images: {
     remotePatterns: [
       {

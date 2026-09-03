@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Globe, Code, TrendingUp, Video } from 'react-feather';
 import { BiPalette } from 'react-icons/bi';
+import SectionHeading from '@/components/SectionHeading';
 
 const services = [
   { icon: Code, label: 'Web Development' },
@@ -16,17 +17,15 @@ export default function NexuGemSection() {
   return (
     <motion.section
       id="nexugem"
-      className="mb-28 pt-[80px]"
+      className="mb-16 sm:mb-20 md:mb-28 pt-12 sm:pt-16 md:pt-[80px]"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: "-100px" }}
     >
-      <h2 className="font-poppins font-bold text-white uppercase mb-8" style={{ fontSize: 'clamp(36px, 5vw, 72px)', letterSpacing: '-0.03em' }}>
-        NEXUGEM AGENCY
-      </h2>
+      <SectionHeading className="mb-8">NEXUGEM AGENCY</SectionHeading>
 
       <motion.div
-        className="rounded-2xl overflow-hidden border p-8"
+        className="rounded-2xl overflow-hidden border p-5 sm:p-8"
         style={{
           borderColor: 'rgba(255,255,255,0.07)',
           background: 'linear-gradient(135deg, rgba(157,76,204,0.08), rgba(157,76,204,0.03))',
@@ -36,7 +35,7 @@ export default function NexuGemSection() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <div className="flex flex-col lg:flex-row gap-8">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
           {/* Content */}
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-4">
@@ -94,7 +93,7 @@ export default function NexuGemSection() {
           </div>
 
           {/* Stats */}
-          <div className="lg:w-48 flex lg:flex-col gap-4 lg:gap-3">
+          <div className="lg:w-48 grid grid-cols-3 lg:grid-cols-1 gap-3">
             {[
               { value: '5', label: 'Team Members' },
               { value: '10+', label: 'Projects Delivered' },
@@ -102,7 +101,7 @@ export default function NexuGemSection() {
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
-                className="flex-1 lg:flex-none text-center p-4 rounded-xl"
+                className="text-center p-3 sm:p-4 rounded-xl"
                 style={{ background: 'rgba(255,255,255,0.03)' }}
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
