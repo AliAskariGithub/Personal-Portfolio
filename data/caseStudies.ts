@@ -34,7 +34,7 @@ export const caseStudies: CaseStudy[] = [
     technologies: ["Next.js", "FastAPI", "OpenAI", "PostgreSQL", "JWT Auth", "Zustand"],
     liveUrl: "https://ai-y-todo.vercel.app",
     githubUrl: "https://github.com/AliAskariGithub",
-    image: "/todo.png",
+    image: "/work_front/ai-todo.png",
   },
   {
     slug: "ai-spec-driven-book",
@@ -46,6 +46,6 @@ export const caseStudies: CaseStudy[] = [
     technologies: ["React", "Docusaurus", "RAG", "Qdrant", "OpenAI", "TypeScript"],
     liveUrl: "https://ai-powered-book.vercel.app",
     githubUrl: "https://github.com/AliAskariGithub",
-    image: "/Book.png",
+    image: "/work_front/ai-book.png",
   },
 ];

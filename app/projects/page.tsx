@@ -13,11 +13,11 @@ import { projects } from '@/data/projects';
 const categories = ['All', 'Development', 'Design', 'AI & Automation', 'Full-Stack', 'Education'];
 
 const categoryMap: Record<string, string[]> = {
-  'Development': ['Python', 'Next.js', 'FastAPI', 'TypeScript', 'REST API', 'PostgreSQL', 'React', 'Web Dev'],
+  'Development': ['Python', 'Next.js', 'Next.js 15', 'Next.js 14', 'FastAPI', 'TypeScript', 'REST API', 'PostgreSQL', 'React', 'React 19', 'Tailwind CSS'],
   'Design': ['Branding', 'Identity', 'Visual Design', 'Logo Design', 'Icon Design', 'Social Media', 'Marketing', 'Graphics'],
-  'AI & Automation': ['AI', 'Automation', 'Groq AI', 'Llama-3.3', 'OpenAI', 'RAG', 'AI Agents'],
-  'Full-Stack': ['Next.js', 'FastAPI', 'TypeScript', 'REST API', 'PostgreSQL', 'React'],
-  'Education': ['Education', 'Docusaurus', 'Learning'],
+  'AI & Automation': ['AI', 'Automation', 'Groq AI', 'Llama-3.3', 'OpenAI', 'RAG', 'AI Agents', 'Gemini AI', 'AI Chatbot'],
+  'Full-Stack': ['Next.js', 'Next.js 15', 'FastAPI', 'TypeScript', 'REST API', 'PostgreSQL', 'React', 'React 19'],
+  'Education': ['Education', 'Docusaurus', 'Learning', 'Python'],
 };
 
 export default function ProjectsPage() {

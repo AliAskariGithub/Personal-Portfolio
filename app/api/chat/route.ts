@@ -36,49 +36,86 @@ This dual-threat capability led him to found NexuGem Agency at 18.
 - DevOps & Cloud: Git, GitHub, Docker, Vercel, Cloudflare, Linux/WSL
 - Programming Languages: Python, TypeScript, JavaScript, SQL, C++
 
-## Projects:
-1. **Digital FTE (Full Time Employee 24/7)**:
-   - What: Autonomous AI employee agent that monitors communication channels (Gmail, WhatsApp, LinkedIn), perceives tasks, plans execution, and executes approved actions.
-   - Stack: Python, Groq AI (Llama-3.3), WhatsApp API, LinkedIn API, Gmail API.
-   - Key Feature: Dual approval workflow ensuring safety while automating business operations with 99.4% response uptime.
-   - GitHub: https://github.com/AliAskariGithub/Hackathon-0-AI-Personal-Employee
+## Projects (Featured in Portfolio):
+1. **April Store**:
+   - What: Luxury e-commerce storefront with Gemini AI styling, receipt-OCR, visual search, dual currency (USD/PKR), and an admin dashboard.
+   - Stack: Next.js 15, React 19, Gemini AI, Tailwind CSS, TypeScript.
+   - Live URL: https://aprilstore-one.vercel.app
+   - GitHub: https://github.com/AliAskariGithub/April-Store
 
-2. **AI Todo Application**:
-   - What: Full-stack productivity app with natural language AI chatbot assistant.
+2. **AI Todo Application (Y-Todo)**:
+   - What: Full-stack productivity web app with an intelligent natural language AI chatbot assistant for task management.
    - Stack: Next.js, React, TypeScript, FastAPI, OpenAI API, PostgreSQL.
    - Live URL: https://ai-y-todo.vercel.app
+   - GitHub: https://github.com/AliAskariGithub/Hackathon-02-AI-Todo
 
 3. **AI-Spec Driven Book**:
-   - What: Interactive learning platform for Physical AI & Humanoid Robotics with a bilingual (English + Urdu) RAG chatbot tutor.
+   - What: Interactive learning platform on Physical AI & Humanoid Robotics with a bilingual (English + Urdu) RAG chatbot tutor.
    - Stack: React, Docusaurus, LangChain, RAG, ROS2/Robotics curricula.
    - Live URL: https://ai-powered-book.vercel.app
+   - GitHub: https://github.com/AliAskariGithub/Hackathon-01-AI-Book
 
-4. **Career House Schooling System**:
-   - What: Full-stack educational web application with integrated RAG modules and custom identity.
-   - Stack: Next.js, FastAPI, RAG, Education Tech.
-   - Live URL: https://careerhouseschoolingsystem.vercel.app/
+4. **The Academy PECHS**:
+   - What: O/A Level educational institution web portal featuring academic showcases, campus life, faculty directory, and admission inquiry system.
+   - Stack: Next.js, TypeScript, Tailwind CSS, Education Tech.
+   - Live URL: https://theacademypechs.vercel.app
 
-5. **NexuGem Agency Website**:
-   - What: Official agency website for Ali's digital agency delivering web development, branding, and digital marketing.
-   - Stack: Next.js, Tailwind CSS, Framer Motion.
-   - Live URL: https://www.nexugemagency.com
+5. **SHOP.CO E-Commerce**:
+   - What: Modern clothing and retail fashion e-commerce storefront with category filtering, customer reviews, and cart checkout.
+   - Stack: Next.js, TypeScript, Tailwind CSS, E-Commerce.
+   - Live URL: https://e-commerce-shopco.vercel.app
+   - GitHub: https://github.com/AliAskariGithub/E__commerce__website
 
 6. **Fullstack Foodily**:
-   - What: Hackathon food ordering platform for home-cooked meals.
-   - Stack: Next.js, TypeScript, REST APIs.
-   - Live URL: https://foodily-three.vercel.app/
+   - What: Fullstack food ordering web application with 3D carousel UI and dynamic meal selection.
+   - Stack: Next.js, TypeScript, REST APIs, Tailwind CSS.
+   - Live URL: https://foodily-three.vercel.app
+   - GitHub: https://github.com/AliAskariGithub/Fullstack-Website-Foodily-Hackathon
 
-7. **Quizzey App**:
-   - What: Interactive web application to test web development skills with real-time scoring.
+7. **Career House Schooling System**:
+   - What: Educational portal and brand identity system for a co-educational school in Landhi Town, Karachi.
+   - Stack: Next.js, TypeScript, Tailwind CSS, Education.
+   - Live URL: https://careerhouseschoolingsystem.vercel.app/
+
+8. **Python Quiz Master**:
+   - What: Interactive Python MCQs testing platform from beginner to advanced with instant scoring feedback.
+   - Stack: Next.js, TypeScript, Python, Tailwind CSS.
+   - Live URL: https://pyquizmaster-blush.vercel.app
+   - GitHub: https://github.com/AliAskariGithub/Python_MCQs_Website
+
+9. **Quizzey App**:
+   - What: Interactive web development exam preparation and quiz platform with real-time scoring.
    - Stack: React, TypeScript, Tailwind CSS.
    - Live URL: https://quizzey.vercel.app
+   - GitHub: https://github.com/AliAskariGithub/Quizzey-app
 
-8. **Brand Identity & Graphic Design Portfolio**:
-   - What: Over 20+ complete brand visual systems, logos, typography, and marketing assets for small businesses and clients worldwide.
-   - Accolade: Won 3rd Place in the National Graphic Design Contest (Pakistan, 2026).
+10. **MIDGAP Tech Blog**:
+    - What: Modern blogging website for publishing tech tutorials, guides, and developer insights.
+    - Stack: Next.js, TypeScript, Tailwind CSS.
+    - Live URL: https://midgap.vercel.app
+    - GitHub: https://github.com/AliAskariGithub/MIDGAP__Blog
 
-9. **OpenClaw Learning & Multi-Agent Exploration**:
-   - What: Research and development into autonomous agentic coordination and agent protocols.
+11. **Modern Portfolio Template**:
+    - What: Free, open-source Next.js portfolio template for developers and designers with Framer Motion animations.
+    - Stack: Next.js, Framer Motion, Tailwind CSS, TypeScript.
+    - Live URL: https://free-portfolio-template-two.vercel.app
+    - GitHub: https://github.com/AliAskariGithub/Portfolio-Template-02
+
+12. **Ali Askari - Personal Portfolio**:
+    - What: Personal portfolio with interactive Groq AI assistant, dock navbar, and design folio.
+    - Stack: Next.js 14, TypeScript, Groq AI, Tailwind CSS.
+    - Live URL: https://aliaskari.xyz
+    - GitHub: https://github.com/AliAskariGithub/Personal-Portfolio
+
+13. **Frontend Developer Portfolio (v1)**:
+    - What: Previous generation front-end portfolio showcasing web animations and particle networks.
+    - Stack: HTML/CSS, JavaScript, TypeScript.
+    - Live URL: https://alis-x-portfolio.vercel.app
+    - GitHub: https://github.com/AliAskariGithub/Ali-s-X-Portfolio
+
+14. **Brand Identity & Graphic Design Portfolio**:
+    - What: Over 20+ complete brand visual systems, logos, typography, and marketing assets for clients worldwide.
+    - Accolade: Won 3rd Place in the National Graphic Design Contest (Pakistan, 2026).
 
 ## Achievements & Accolades:
 - 🏆 3rd Place — National Graphic Design Contest (Pakistan, 2026)
@@ -177,7 +214,7 @@ function getRuleBasedReply(message: string): string {
 
   // Projects
   if (msg.includes('project') || msg.includes('work') || msg.includes('built') || msg.includes('portfolio') || msg.includes('apps')) {
-    return `Here are Ali's featured projects 🛠️:\n1. Digital FTE — Autonomous AI Employee monitoring Gmail, WhatsApp & LinkedIn (Python, Groq AI Llama-3.3)\n2. AI Todo Application — Full-stack smart task app with AI chatbot (Next.js, FastAPI, PostgreSQL)\n3. AI-Spec Driven Book — Robotics learning platform with bilingual RAG chatbot tutor (English + Urdu)\n4. Career House Schooling System — EdTech app with Next.js, FastAPI & RAG\n5. NexuGem Agency Website — Agency portal (nexugemagency.com)\n6. Fullstack Foodily — Food ordering hackathon app\n\nType /projects to view them on the page!`;
+    return `Here are Ali's top web development projects 🛠️:\n1. April Store — Luxury AI e-commerce storefront with Gemini AI styling & receipt-OCR (Next.js 15, React 19)\n2. AI Todo Application — Full-stack smart task app with natural language AI chatbot (Next.js, FastAPI, PostgreSQL)\n3. AI-Spec Driven Book — Robotics & AI platform with bilingual RAG chatbot tutor (React, Docusaurus)\n4. The Academy PECHS — O/A Level institution portal & admission system (theacademypechs.vercel.app)\n5. SHOP.CO E-Commerce — Modern clothing storefront with dynamic filtering (Next.js, TypeScript)\n6. Fullstack Foodily — Restaurant food ordering web app with 3D carousel UI\n\nVisit the /projects page to see all 13+ projects including Python Quiz Master, Quizzey, MIDGAP Blog, and more!`;
   }
 
   // Contact & Hiring
