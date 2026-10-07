@@ -1,13 +1,15 @@
-'use client';
+  'use client';
 
 import { motion } from 'framer-motion';
-import { GitHub, Twitter, Linkedin, Mail, MapPin, Code, Feather } from 'react-feather';
+import { GitHub, Twitter, Linkedin, Instagram, Facebook, Mail, MapPin, Code, Feather } from 'react-feather';
 import Image from 'next/image';
 
 const socialLinks = [
   { icon: GitHub, href: 'https://github.com/AliAskariGithub', label: 'GitHub', color: '#6a6b6e' },
-  { icon: Twitter, href: 'https://x.com/Syed_Ali_Askari', label: 'Twitter', color: '#1DA1F2' },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/ali-askari-dev', label: 'LinkedIn', color: '#0A66C2' },
+  { icon: Twitter, href: 'https://x.com/aliaskaridev', label: 'X', color: '#1DA1F2' },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/aliaskaridev', label: 'LinkedIn', color: '#0A66C2' },
+  { icon: Instagram, href: 'https://www.instagram.com/aliaskaridev', label: 'Instagram', color: '#E4405F' },
+  { icon: Facebook, href: 'https://www.facebook.com/aliaskaridev', label: 'Facebook', color: '#1877F2' },
   { icon: Mail, href: 'mailto:syedaliaskrizaidi1@gmail.com', label: 'Email', color: '#9D4CCC' },
 ];
 
@@ -113,7 +115,7 @@ export default function StickyProfile() {
 
       {/* Social links */}
       <motion.div
-        className="flex gap-2 sm:gap-3"
+        className="flex flex-wrap justify-center gap-1.5 sm:gap-2 max-w-[290px]"
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 1.2, duration: 0.5 }}

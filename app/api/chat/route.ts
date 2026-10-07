@@ -14,9 +14,11 @@ const KNOWLEDGE_BASE = `
 - Founder: NexuGem Agency (founded 2025, 5-person digital agency)
 - Availability: Freelance, Contract, Remote Worldwide, Full-time opportunities
 - Email: syedaliaskrizaidi1@gmail.com
-- LinkedIn: https://www.linkedin.com/in/ali-askari-dev
+- LinkedIn: https://www.linkedin.com/in/aliaskaridev
 - GitHub: https://github.com/AliAskariGithub
-- Twitter/X: https://x.com/Syed_Ali_Askari
+- X (Twitter): https://x.com/aliaskaridev
+- Instagram: https://www.instagram.com/aliaskaridev
+- Facebook: https://www.facebook.com/aliaskaridev
 - Agency Website: https://www.nexugemagency.com
 - Resume: Downloadable directly on the homepage (Tech Resume & Graphic Design Portfolio PDF)
 
@@ -152,7 +154,7 @@ RESPONSE RULES:
 2. Be concise: keep responses under 130 words unless the user explicitly asks for an in-depth breakdown or tutorial.
 3. Use clean formatting with concise bullet points and terminal-friendly styling when listing items.
 4. When relevant, mention key highlights naturally: his agency NexuGem, his 3rd Place national design award, or projects like Digital FTE and AI Todo.
-5. If the user wants to get in touch, provide his email (syedaliaskrizaidi1@gmail.com) and LinkedIn (https://www.linkedin.com/in/ali-askari-dev).
+5. If the user wants to get in touch, provide his email (syedaliaskrizaidi1@gmail.com) and LinkedIn (https://www.linkedin.com/in/aliaskaridev).
 6. Mention that he is open for freelance, contract, and remote worldwide roles.
 
 FULL PORTFOLIO CONTEXT:
@@ -219,7 +221,7 @@ function getRuleBasedReply(message: string): string {
 
   // Contact & Hiring
   if (msg.includes('contact') || msg.includes('hire') || msg.includes('reach') || msg.includes('email') || msg.includes('call') || msg.includes('collaborate')) {
-    return `Ali is actively available for freelance, contract, remote worldwide, and full-time opportunities! 📬\n\n• Email: syedaliaskrizaidi1@gmail.com\n• LinkedIn: linkedin.com/in/ali-askari-dev\n• GitHub: github.com/AliAskariGithub\n• Twitter/X: @Syed_Ali_Askari\n• Agency: nexugemagency.com\n\nDrop him a message anytime!`;
+    return `Ali is actively available for freelance, contract, remote worldwide, and full-time opportunities! 📬\n\n• Email: syedaliaskrizaidi1@gmail.com\n• LinkedIn: linkedin.com/in/aliaskaridev\n• GitHub: github.com/AliAskariGithub\n• X: x.com/aliaskaridev\n• Instagram: instagram.com/aliaskaridev\n• Facebook: facebook.com/aliaskaridev\n• Agency: nexugemagency.com\n\nDrop him a message anytime!`;
   }
 
   // NexuGem Agency

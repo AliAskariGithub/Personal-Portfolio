@@ -13,7 +13,7 @@ export const experiences: Experience[] = [
     role: "Full-Stack Developer & Designer",
     date: "2024 – Present",
     description: "Built websites, AI tools, design web app, and brand assets for clients across LinkedIn, X, Facebook, and Instagram. Served 4-10 clients with web apps.",
-    href: "https://www.linkedin.com/in/ali-askari-dev",
+    href: "https://www.linkedin.com/in/aliaskaridev",
     achievements: [
       "2+ years of freelance work across multiple platforms",
       "Built AI-powered Todo app and AI learning chatbot",

@@ -1,51 +1,37 @@
-'use client';
+import type { Metadata } from 'next';
+import ExperienceClient from './ExperienceClient';
 
-import { motion } from 'framer-motion';
-import { ArrowLeft } from 'react-feather';
-import Link from 'next/link';
-import SectionHeading from '@/components/SectionHeading';
-import JobCard from '@/components/JobCard';
-import Footer from '@/components/Footer';
-import { experiences } from '@/data/experience';
+export const metadata: Metadata = {
+  title: 'Experience & Career Timeline — Ali Askari',
+  description: 'Career journey and professional track record of Ali Askari: Founder at NexuGem Agency, Lead Mentor at GIAIC, and freelance Full-Stack AI developer.',
+  keywords: [
+    'Ali Askari Experience',
+    'NexuGem Agency Founder',
+    'GIAIC Lead Mentor',
+    'Freelance AI Developer',
+    'Full-Stack Developer Resume',
+    'aliaskaridev experience',
+  ],
+  alternates: {
+    canonical: 'https://aliaskari.xyz/experience',
+  },
+  openGraph: {
+    title: 'Experience & Career Timeline — Ali Askari',
+    description: 'Career journey and professional track record of Ali Askari: Founder at NexuGem Agency, Lead Mentor at GIAIC, and freelance Full-Stack AI developer.',
+    url: 'https://aliaskari.xyz/experience',
+    type: 'profile',
+    images: [{ url: '/profile.jpg', width: 1200, height: 630, alt: 'Ali Askari Experience' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Experience & Career Timeline — Ali Askari',
+    description: 'Career journey and professional track record of Ali Askari: Founder at NexuGem Agency, Lead Mentor at GIAIC, and freelance Full-Stack AI developer.',
+    creator: '@aliaskaridev',
+    site: '@aliaskaridev',
+    images: ['/profile.jpg'],
+  },
+};
 
 export default function ExperiencePage() {
-  return (
-    <main className="pt-[90px] sm:pt-[120px] lg:pt-[160px] pb-20 px-4 sm:px-6 lg:px-0">
-      <div className="max-w-[1140px] mx-auto">
-        {/* Back link */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.4 }}
-        >
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-purple mb-8 hover:underline"
-          >
-            <ArrowLeft size={16} /> Back to home
-          </Link>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 36, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <SectionHeading>MY EXPERIENCE</SectionHeading>
-          <p className="font-poppins mb-8 max-w-lg" style={{ color: '#998f8f', fontSize: '16px' }}>
-            My journey in tech, from learning to code to founding a digital agency and building AI-powered solutions.
-          </p>
-        </motion.div>
-
-        <div className="flex flex-col">
-          {experiences.map((exp, index) => (
-            <JobCard key={exp.company} {...exp} index={index} />
-          ))}
-        </div>
-
-        <Footer />
-      </div>
-    </main>
-  );
+  return <ExperienceClient />;
 }
-

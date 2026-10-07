@@ -6,7 +6,10 @@ import ScrollProgress from "@/components/ScrollProgress";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aliaskari.xyz/"),
-  title: "Ali Askari — Agentic AI Developer",
+  title: {
+    default: "Ali Askari — Agentic AI Developer & Full-Stack Engineer",
+    template: "%s | Ali Askari",
+  },
   description: "Karachi-based Agentic AI Developer and Full-Stack Engineer building intelligent software, AI automation, and creative digital brands.",
   alternates: {
     canonical: "https://aliaskari.xyz/",
@@ -16,9 +19,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    creator: "@Syed_Ali_Askari",
-    site: "@Syed_Ali_Askari",
-    title: "Ali Askari — Agentic AI Developer",
+    creator: "@aliaskaridev",
+    site: "@aliaskaridev",
+    title: "Ali Askari — Agentic AI Developer & Full-Stack Engineer",
     description: "Karachi-based Agentic AI Developer and Full-Stack Engineer building intelligent software, AI automation, and creative digital brands.",
     images: ["/profile.jpg"],
   },
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://aliaskari.xyz/",
     siteName: "Ali Askari",
-    title: "Ali Askari — Agentic AI Developer",
+    title: "Ali Askari — Agentic AI Developer & Full-Stack Engineer",
     description: "Karachi-based Agentic AI Developer and Full-Stack Engineer building intelligent software, AI automation, and creative digital brands.",
     images: [
       {
@@ -60,8 +63,10 @@ export default function RootLayout({
     jobTitle: "Agentic AI Developer & Full-Stack Engineer",
     sameAs: [
       "https://github.com/AliAskariGithub",
-      "https://www.linkedin.com/in/ali-askari-dev",
-      "https://x.com/Syed_Ali_Askari",
+      "https://www.linkedin.com/in/aliaskaridev",
+      "https://x.com/aliaskaridev",
+      "https://www.instagram.com/aliaskaridev",
+      "https://www.facebook.com/aliaskaridev",
       "https://www.nexugemagency.com",
     ],
     worksFor: {

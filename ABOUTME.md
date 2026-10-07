@@ -85,10 +85,12 @@ _(Plus many smaller web and code demos, all available on [GitHub](https://github
 
 ## Contact
 
-- **Portfolio:** [aliaskari.com](https://aliaskari.com) (work in progress)  
+- **Portfolio:** [aliaskari.xyz](https://aliaskari.xyz/)  
 - **GitHub:** [github.com/AliAskariGithub](https://github.com/AliAskariGithub)  
-- **LinkedIn:** [linkedin.com/in/ali-askari-dev](https://www.linkedin.com/in/ali-askari-dev)  
-- **Twitter/X:** [@Syed_Ali_Askari](https://x.com/Syed_Ali_Askari)  
+- **LinkedIn:** [linkedin.com/in/aliaskaridev](https://www.linkedin.com/in/aliaskaridev)  
+- **Twitter/X:** [@aliaskaridev](https://x.com/aliaskaridev)  
+- **Instagram:** [@aliaskaridev](https://www.instagram.com/aliaskaridev)  
+- **Facebook:** [facebook.com/aliaskaridev](https://www.facebook.com/aliaskaridev)  
 - **Email:** syedaliaskrizaidi1@gmail.com  
 - **Agency:** [nexugemagency.com](http://www.nexugemagency.com)
 
