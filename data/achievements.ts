@@ -8,10 +8,10 @@ export interface Achievement {
 
 export const achievements: Achievement[] = [
   {
-    title: "3rd Place — National Graphic Design Contest",
-    issuer: "Pakistan",
+    title: "4th Position — National Level Competition World Shanghai 2026",
+    issuer: "World Shanghai 2026 · Islamabad National Qualifier",
     year: "2026",
-    description: "Recognized among thousands of participants nationwide for excellence in graphic design and visual communication.",
+    description: "Secured 4th Position in Pakistan at the official National Level Competition in Islamabad (held to select top 3 candidates to represent Pakistan at WorldSkills Shanghai) for graphic design.",
     icon: "award",
   },
   {
@@ -26,13 +26,6 @@ export const achievements: Achievement[] = [
     issuer: "GIAIC — Governor Initiative for AI",
     year: "2024–2025",
     description: "Selected to mentor peers in Python, web development, and AI fundamentals through a government-backed tech initiative.",
-    icon: "recognition",
-  },
-  {
-    title: "Founder — NexuGem Agency",
-    issuer: "Self-founded",
-    year: "2025",
-    description: "Established and grew a 5-person digital agency delivering web development, branding, and AI solutions to clients globally.",
     icon: "recognition",
   },
 ];

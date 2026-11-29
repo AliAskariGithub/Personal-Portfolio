@@ -4,7 +4,7 @@ import { faqs } from '@/data/faq';
 
 export const metadata: Metadata = {
   title: 'Ali Askari — Agentic AI Developer & Full-Stack Engineer',
-  description: '18-year-old Agentic AI Developer and Full-Stack Engineer from Karachi building intelligent software, autonomous AI systems, and creative digital brands. Founder of NexuGem Agency.',
+  description: '18-year-old Agentic AI Developer and Full-Stack Engineer from Karachi building intelligent software, autonomous AI systems, and creative digital brands.',
   keywords: [
     'Ali Askari',
     'aliaskaridev',
@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     'Next.js 15 Developer',
     'FastAPI Python Developer',
     'Karachi AI Developer',
-    'NexuGem Agency',
     'AI Employee Automation',
     'RAG Pipelines',
     'LangChain',
@@ -30,10 +29,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/profile.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Ali Askari — Agentic AI Developer & Full-Stack Engineer',
+        url: '/hero/hero-front.jpg',
+        width: 1280,
+        height: 720,
+        alt: 'Ali Askari — Agentic AI & Design Engineer',
       },
     ],
   },
@@ -43,7 +42,7 @@ export const metadata: Metadata = {
     description: '18-year-old Agentic AI Developer and Full-Stack Engineer from Karachi building intelligent software, autonomous AI systems, and creative digital brands.',
     creator: '@aliaskaridev',
     site: '@aliaskaridev',
-    images: ['/profile.jpg'],
+    images: ['/hero/hero-front.jpg'],
   },
 };
 

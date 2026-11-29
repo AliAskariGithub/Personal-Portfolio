@@ -3,92 +3,73 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowLeft, Home } from 'react-feather';
-import { RiRobot3Fill as RobotIcon } from 'react-icons/ri';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-5">
-      <div className="max-w-lg text-center">
-        {/* Animated 404 */}
+    <div
+      data-cursor-bg="dark"
+      className="min-h-screen bg-[#0A0A0A] text-white flex items-center justify-center px-5 relative overflow-hidden"
+    >
+      {/* Subtle Orange Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute w-[480px] h-[480px] rounded-full opacity-20 blur-[130px]"
+        style={{
+          background: 'radial-gradient(circle, rgba(255,73,45,0.85) 0%, transparent 70%)',
+        }}
+      />
+
+      <div className="relative z-10 max-w-lg text-center">
         <motion.div
-          className="relative mb-8"
-          initial={{ opacity: 0, scale: 0.5 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
         >
+          <span className="inline-block font-label text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF492D] mb-3">
+            Error 404
+          </span>
           <h1
-            className="font-poppins font-bold text-purple"
-            style={{ fontSize: 'clamp(120px, 20vw, 200px)', letterSpacing: '-0.05em', lineHeight: 1 }}
+            className="font-display font-bold text-white tracking-[-0.04em] leading-[1.02]"
+            style={{ fontSize: 'clamp(108px, 18vw, 184px)' }}
           >
             404
           </h1>
-
-          {/* Floating robot */}
-          <motion.div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
-            animate={{
-              y: [0, -20, 0],
-              rotate: [0, 5, -5, 0]
-            }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-          >
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-purple/20 flex items-center justify-center">
-              <RobotIcon size={40} className="text-purple" />
-            </div>
-          </motion.div>
         </motion.div>
 
-        {/* Message */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
+          transition={{ delay: 0.2, duration: 0.55 }}
         >
-          <h2 className="font-poppins font-bold text-white text-2xl sm:text-3xl mb-4">
+          <h2 className="font-display font-medium text-white text-2xl sm:text-3xl tracking-[-0.02em] mb-3">
             Page Not Found
           </h2>
-          <p className="font-poppins text-gray-400 text-sm sm:text-base mb-8 max-w-md mx-auto">
-            Looks like this page went exploring! The AI assistant might know where it went,
-            or you can head back home.
+          <p className="font-sans text-white/60 text-sm sm:text-base mb-8 max-w-md mx-auto leading-[1.6]">
+            Looks like this route moved or doesn&apos;t exist. Return home or browse the shipped project archive.
           </p>
         </motion.div>
 
-        {/* Actions */}
         <motion.div
-          className="flex flex-col sm:flex-row gap-4 justify-center"
-          initial={{ opacity: 0, y: 20 }}
+          className="flex flex-col sm:flex-row gap-3 justify-center"
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
+          transition={{ delay: 0.32, duration: 0.55 }}
         >
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-purple text-white font-poppins font-medium transition-all hover:scale-105"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FF492D] hover:bg-[#ff5d43] text-white font-label text-[11.5px] font-semibold uppercase tracking-[0.1em] transition-all"
           >
-            <Home size={18} />
-            Go Home
+            <Home size={14} />
+            <span>Go Home</span>
           </Link>
           <Link
-            href="/"
-            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-white font-poppins font-medium transition-all hover:bg-white/10"
+            href="/projects"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-white/20 hover:border-white text-white font-label text-[11.5px] font-semibold uppercase tracking-[0.1em] transition-all hover:bg-white hover:text-[#0B0B0B]"
           >
-            <ArrowLeft size={18} />
-            Explore Projects
+            <ArrowLeft size={14} />
+            <span>Explore Projects</span>
           </Link>
         </motion.div>
-
-        {/* Fun message */}
-        <motion.p
-          className="mt-12 text-gray-600 text-xs sm:text-sm font-poppins"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7 }}
-        >
-          Error 404: Page not found • Last seen heading to the AI dimension 🚀
-        </motion.p>
       </div>
     </div>
   );

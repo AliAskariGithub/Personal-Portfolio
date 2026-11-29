@@ -1,115 +1,141 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { ArrowLeft, Award, Star, Users } from 'react-feather';
-import { FaCertificate } from 'react-icons/fa';
+import { useState, useMemo } from 'react';
+import { Award, CheckCircle, Star, Users } from 'react-feather';
+import EditorialPageShell from '@/components/layout/PageShell';
+import AnimatedContent from '@/components/motion/AnimatedContent';
+import PixelCard from '@/components/motion/PixelCard';
+import { EditorialDivider, EditorialIconPop } from '@/components/motion/Primitives';
 import { achievements } from '@/data/achievements';
-import NavBar from '@/components/NavBar';
-import Footer from '@/components/Footer';
-import Link from 'next/link';
 
 const iconMap = {
   award: Award,
-  certification: FaCertificate,
+  certification: CheckCircle,
   hackathon: Star,
   recognition: Users,
 };
 
+const filterTabs = [
+  { id: 'all', label: 'All Honors' },
+  { id: 'award', label: 'Awards' },
+  { id: 'certification', label: 'Certifications' },
+  { id: 'recognition', label: 'Recognition' },
+] as const;
+
 export default function AchievementsClient() {
+  const [filter, setFilter] = useState<string>('all');
+
+  const filtered = useMemo(() => {
+    if (filter === 'all') return achievements;
+    return achievements.filter((item) => item.icon === filter);
+  }, [filter]);
+
   return (
-    <>
-      <NavBar />
-      <main className="pt-[90px] sm:pt-[120px] lg:pt-[160px] pb-20 px-4 sm:px-6 lg:px-0">
-        <div className="max-w-[1140px] mx-auto">
-          {/* Back link */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-purple mb-8 hover:underline"
-            >
-              <ArrowLeft size={16} /> Back to home
-            </Link>
-          </motion.div>
-
-          <motion.section
-            className="mb-16"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <motion.h1
-              className="font-poppins font-bold text-white uppercase mb-6"
-              style={{ fontSize: 'clamp(48px, 7vw, 96px)', letterSpacing: '-0.04em' }}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            >
-              ACHIEVEMENTS
-            </motion.h1>
-
-            <motion.p
-              className="font-poppins mb-12 max-w-2xl"
-              style={{ color: '#998f8f', fontSize: '18px', lineHeight: 1.7 }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              Recognition and milestones from my journey in tech, design, and entrepreneurship.
-            </motion.p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {achievements.map((achievement, index) => {
-                const Icon = iconMap[achievement.icon];
-                return (
-                  <motion.div
-                    key={achievement.title}
-                    className="p-6 rounded-xl border transition-all group"
-                    style={{
-                      borderColor: 'rgba(255,255,255,0.07)',
-                      background: 'rgba(182,180,189,0.05)',
-                    }}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 + index * 0.1, duration: 0.5 }}
-                    whileHover={{
-                      borderColor: 'rgba(157,76,204,0.3)',
-                      background: 'rgba(157,76,204,0.08)'
-                    }}
-                  >
-                    <div className="flex items-start gap-4">
-                      <div
-                        className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0"
-                        style={{ background: 'rgba(157,76,204,0.15)' }}
-                      >
-                        <Icon size={26} className="text-purple" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-poppins font-semibold text-white text-lg mb-2 group-hover:text-purple transition-colors">
-                          {achievement.title}
-                        </h3>
-                        <p className="font-inter text-sm mb-3" style={{ color: '#6a6b6e' }}>
-                          {achievement.issuer} · {achievement.year}
-                        </p>
-                        {achievement.description && (
-                          <p className="font-poppins text-sm leading-relaxed" style={{ color: '#998f8f' }}>
-                            {achievement.description}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.section>
-
-          <Footer />
+    <EditorialPageShell
+      eyebrowPrimary="MILESTONES"
+      eyebrowSecondary="RECOGNITION"
+      titleLines={['Awards, Certifications', '& Honors']}
+      description="National design accolades, software engineering certifications, and community leadership milestones earned along the journey."
+      stat={{ value: achievements.length, label: 'Verified Milestones' }}
+    >
+      {/* Filter Pills */}
+      <div className="mb-10 space-y-5">
+        <div className="flex flex-wrap gap-2">
+          {filterTabs.map((tab) => {
+            const active = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id)}
+                className={`rounded-full px-4 py-2 font-label text-[11px] font-semibold uppercase tracking-[0.08em] transition-all duration-300 ${
+                  active
+                    ? 'bg-[#0B0B0B] text-white'
+                    : 'bg-[#F2F2F2] text-[#666666] hover:bg-[#E5E5E5] hover:text-[#0B0B0B]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
-      </main>
-    </>
+        <EditorialDivider />
+      </div>
+
+      {/* Achievements Editorial Grid */}
+      <AnimatedContent
+        key={filter}
+        distance={38}
+        blur={8}
+        tilt={5}
+        duration={0.85}
+        stagger={0.08}
+        ease="power3.out"
+        trigger="mount"
+        className="grid grid-cols-1 md:grid-cols-2 gap-6"
+      >
+        {filtered.map((achievement, idx) => {
+          const Icon = iconMap[achievement.icon] || Star;
+          return (
+            <PixelCard
+              key={achievement.title}
+              theme="light"
+              colors={['#ffbeaf', '#ff451f', '#ff2d00']}
+              glowColor="#f97316"
+              shape="square"
+              origin="pointer"
+              gap={8}
+              pixelSize={3.4}
+              speed={50}
+              revealDuration={800}
+              spotlight={0.5}
+              glow={0.5}
+              opacity={0.22}
+              fade={0.7}
+              trigger="hover"
+              radius={16}
+              clickPulse
+              intro
+              introDelay={idx * 80}
+              className="w-full h-full border border-black/[0.06] hover:border-[#FF492D]/45 transition-colors"
+            >
+              <article className="p-7 w-full h-full flex flex-col justify-between gap-5">
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <EditorialIconPop delay={idx * 0.05}>
+                      <span className="w-11 h-11 rounded-full bg-white border border-black/[0.08] group-hover:bg-[#FF492D] group-hover:border-[#FF492D] flex items-center justify-center transition-colors">
+                        <Icon
+                          size={18}
+                          className="text-[#FF492D] group-hover:text-white transition-colors"
+                        />
+                      </span>
+                    </EditorialIconPop>
+
+                    <span className="rounded-full bg-white border border-black/[0.08] px-3 py-1 font-label text-[10px] font-semibold uppercase tracking-[0.12em] text-[#555555]">
+                      {achievement.year}
+                    </span>
+                  </div>
+
+                  <h2 className="font-display text-[22px] sm:text-[24px] font-semibold text-[#0B0B0B] tracking-[-0.02em] group-hover:text-[#FF492D] transition-colors">
+                    {achievement.title}
+                  </h2>
+
+                  {achievement.description && (
+                    <p className="mt-2.5 font-sans text-[14px] text-[#555555] leading-[1.6]">
+                      {achievement.description}
+                    </p>
+                  )}
+                </div>
+
+                <div className="pt-4 border-t border-black/[0.08] flex items-center justify-between font-label text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#8C8C8C]">
+                  <span>{achievement.issuer}</span>
+                  <span className="text-[#FF492D]">{achievement.icon}</span>
+                </div>
+              </article>
+            </PixelCard>
+          );
+        })}
+      </AnimatedContent>
+    </EditorialPageShell>
   );
 }

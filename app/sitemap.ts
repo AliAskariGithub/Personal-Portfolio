@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '',
     '/about',
+    '/services',
     '/projects',
     '/experience',
     '/case-studies',
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/achievements',
     '/testimonials',
     '/blog',
+    '/contact',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

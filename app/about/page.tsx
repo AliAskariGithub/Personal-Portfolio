@@ -3,12 +3,12 @@ import AboutClient from './AboutClient';
 
 export const metadata: Metadata = {
   title: 'About Me — Journey, Background & Philosophy',
-  description: 'Learn about Ali Askari: 18-year-old Agentic AI Developer from Karachi, Lead Mentor at GIAIC, founder of NexuGem Agency, and award-winning brand designer.',
+  description: 'Learn about Ali Askari: 18-year-old Agentic AI Developer from Karachi, Lead Mentor at GIAIC, and national-level graphic designer.',
   alternates: {
     canonical: 'https://aliaskari.xyz/about',
   },
   openGraph: {
-    title: 'About Ali Askari — Agentic AI Developer & Agency Founder',
+    title: 'About Ali Askari — Agentic AI Developer & Full-Stack Engineer',
     description: '18-year-old Agentic AI Developer from Karachi building intelligent software, AI automation pipelines, and creative digital brands.',
     url: 'https://aliaskari.xyz/about',
     type: 'profile',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Ali Askari — Agentic AI Developer & Agency Founder',
+    title: 'About Ali Askari — Agentic AI Developer & Full-Stack Engineer',
     description: '18-year-old Agentic AI Developer from Karachi building intelligent software, AI automation pipelines, and creative digital brands.',
     creator: '@aliaskaridev',
     site: '@aliaskaridev',
@@ -51,13 +51,7 @@ export default function AboutPage() {
         'https://x.com/aliaskaridev',
         'https://www.instagram.com/aliaskaridev',
         'https://www.facebook.com/aliaskaridev',
-        'https://www.nexugemagency.com',
       ],
-      worksFor: {
-        '@type': 'Organization',
-        name: 'NexuGem Agency',
-        url: 'https://www.nexugemagency.com',
-      },
     },
   };
 

@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Swal from 'sweetalert2';
 
-export default function ContactForm() {
+export default function ContactForm({ variant = 'dark' }: { variant?: 'dark' | 'light' }) {
+  const isLight = variant === 'light';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -63,28 +64,40 @@ export default function ContactForm() {
     }
   };
 
-  const inputClass =
-    'w-full focus:outline-none focus:ring-2 focus:ring-purple/50 focus:border-purple transition-all';
+  const inputClass = isLight
+    ? 'w-full font-sans bg-[#F5F5F5] border border-black/[0.08] focus:border-[#FF492D] focus:bg-white focus:outline-none transition-all text-[#0B0B0B] placeholder:text-[#9A9A9A]'
+    : 'w-full font-sans focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all';
 
-  const inputStyle = {
-    background: 'rgba(182,180,189,0.20)',
-    border: '1px solid transparent',
-    minHeight: '48px',
-    padding: '12px 14px',
-    borderRadius: '8px',
-    color: 'white',
-    fontSize: '14px',
-    fontFamily: 'Poppins, sans-serif',
-  };
+  const labelClass = 'font-label font-semibold block mb-1.5 tracking-[0.12em] uppercase text-[10.5px]';
 
-  const labelStyle = {
-    fontSize: '12px',
-    color: '#888888',
-    fontFamily: 'Poppins, sans-serif',
-    fontWeight: 500,
-    marginBottom: '6px',
-    display: 'block',
-  };
+  const inputStyle = isLight
+    ? {
+        minHeight: '48px',
+        padding: '12px 14px',
+        borderRadius: '8px',
+        fontSize: '14px',
+      }
+    : {
+        background: 'rgba(182,180,189,0.20)',
+        border: '1px solid transparent',
+        minHeight: '48px',
+        padding: '12px 14px',
+        borderRadius: '8px',
+        color: 'white',
+        fontSize: '14px',
+      };
+
+  const labelStyle = isLight
+    ? {
+        color: '#8C8C8C',
+      }
+    : {
+        color: '#888888',
+      };
+
+  const optionClass = isLight
+    ? 'text-[#0B0B0B] bg-white'
+    : 'text-white/45 hover:text-white bg-bg transition-all duration-150';
 
   return (
     <motion.form
@@ -92,12 +105,12 @@ export default function ContactForm() {
       className="flex flex-col gap-4 sm:gap-5"
       initial={{ opacity: 0, y: 36, scale: 0.98 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.35 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="flex gap-4 sm:gap-5 flex-col sm:flex-row">
         <div className="flex-1">
-          <label htmlFor="name" style={labelStyle}>Name</label>
+          <label htmlFor="name" className={labelClass} style={labelStyle}>Name</label>
           <input
             id="name"
             type="text"
@@ -110,7 +123,7 @@ export default function ContactForm() {
           />
         </div>
         <div className="flex-1">
-          <label htmlFor="email" style={labelStyle}>Email</label>
+          <label htmlFor="email" className={labelClass} style={labelStyle}>Email</label>
           <input
             id="email"
             type="email"
@@ -125,7 +138,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="reason" style={labelStyle}>Reason</label>
+        <label htmlFor="reason" className={labelClass} style={labelStyle}>Reason</label>
         <select
           id="reason"
           required
@@ -134,18 +147,18 @@ export default function ContactForm() {
           style={{ ...inputStyle, height: 'auto' }}
           className={inputClass}
         >
-          <option className='text-white/45 hover:text-white bg-bg transition-all duration-150' value="">Looking for...</option>
-          <option className='text-white/45 hover:text-white bg-bg transition-all duration-150' value="web-development">web development</option>
-          <option className='text-white/45 hover:text-white bg-bg transition-all duration-150' value="brand-design">brand design</option>
-          <option className='text-white/45 hover:text-white bg-bg transition-all duration-150' value="digital-marketing">digital marketing</option>
-          <option className='text-white/45 hover:text-white bg-bg transition-all duration-150' value="seo">SEO</option>
-          <option className='text-white/45 hover:text-white bg-bg transition-all duration-150' value="video-editing">video editing</option>
-          <option className='text-white/45 hover:text-white bg-bg transition-all duration-150' value="other">Other</option>
+          <option className={optionClass} value="">Looking for...</option>
+          <option className={optionClass} value="web-development">web development</option>
+          <option className={optionClass} value="brand-design">brand design</option>
+          <option className={optionClass} value="digital-marketing">digital marketing</option>
+          <option className={optionClass} value="seo">SEO</option>
+          <option className={optionClass} value="video-editing">video editing</option>
+          <option className={optionClass} value="other">Other</option>
         </select>
       </div>
 
       <div>
-        <label htmlFor="message" style={labelStyle}>Message</label>
+        <label htmlFor="message" className={labelClass} style={labelStyle}>Message</label>
         <textarea
           id="message"
           required
@@ -160,10 +173,10 @@ export default function ContactForm() {
       <motion.button
         type="submit"
         disabled={status === 'loading'}
-        className="w-full min-h-[48px] rounded-lg font-poppins font-bold text-sm text-white transition-colors disabled:opacity-70"
-        style={{ background: status === 'success' ? '#22c55e' : status === 'error' ? '#ef4444' : '#9D4CCC' }}
-        whileHover={{ y: -3, scale: 1.03 }}
-        whileTap={{ scale: 0.96 }}
+        className="w-full min-h-[48px] rounded-full font-label font-semibold uppercase tracking-[0.12em] text-[12px] text-white transition-colors disabled:opacity-70"
+        style={{ background: status === 'success' ? '#22c55e' : status === 'error' ? '#ef4444' : '#FF492D' }}
+        whileHover={{ y: -2, scale: 1.015 }}
+        whileTap={{ scale: 0.98 }}
       >
         {status === 'loading' ? 'Sending...' : status === 'success' ? 'Sent!' : status === 'error' ? 'Error - Try Again' : 'Send Message'}
       </motion.button>

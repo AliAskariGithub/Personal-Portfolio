@@ -10,38 +10,38 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     company: "Freelance",
-    role: "Full-Stack Developer & Designer",
+    role: "Full-Stack Developer & AI Engineer",
     date: "2024 – Present",
-    description: "Built websites, AI tools, design web app, and brand assets for clients across LinkedIn, X, Facebook, and Instagram. Served 4-10 clients with web apps.",
+    description: "Built websites, AI tools, web apps, and autonomous workflows for clients worldwide. Delivered production full-stack Next.js & FastAPI applications.",
     href: "https://www.linkedin.com/in/aliaskaridev",
     achievements: [
-      "2+ years of freelance work across multiple platforms",
-      "Built AI-powered Todo app and AI learning chatbot",
-      "Created brand identities for small businesses"
+      "Building production web platforms and AI agents since 2023/2024",
+      "Built April Store luxury commerce, AI Todo app, and RAG-powered learning tutor",
+      "Created cohesive digital systems for startups, businesses, and founders"
     ],
   },
   {
     company: "Freelance",
     role: "Brand Designer & Visual Creator",
     date: "2024 – Present",
-    description: "Placed 3rd in a national graphic design contest and continue creating logos, brand identities, and social media graphics. Fluent in Figma, Photoshop, and Illustrator.",
+    description: "Secured 4th Position in Pakistan at the National Level Competition World Shanghai 2026. Creating brand systems, logo folios, and visual guidelines in Figma, Photoshop, and Illustrator.",
     href: "https://github.com/AliAskariGithub",
     achievements: [
-      "3rd Place - National Graphic Design Contest (Pakistan)",
-      "Created 20+ brand identities and logos",
-      "Designed for clients across multiple industries"
+      "4th Position in Pakistan — National Level Competition World Shanghai 2026",
+      "Created 20+ complete brand identities, logo systems, and visual guidelines",
+      "Designed marketing and brand suites across multiple commercial sectors"
     ],
   },
   {
-    company: "NexuGem Agency",
-    role: "Founder & Lead Developer",
-    date: "2025 – Present",
-    description: "Founded a 5-person digital agency offering Digital Marketing, Graphic Design, Web Development, SEO, and Video Editing services. We focus on helping small businesses get online with modern branding and AI tools.",
-    href: "http://www.nexugemagency.com",
+    company: "MITI (Memon Industrial & Technical Institute)",
+    role: "Graphic Design Certification",
+    date: "2025",
+    description: "Completed formal training in graphic design and visual communications, mastering typography hierarchy, brand guideline architecture, and vector precision.",
+    href: "https://www.linkedin.com/in/aliaskaridev",
     achievements: [
-      "Led client engagement and managed a team of 5 freelancers",
-      "Delivered 10+ complete web apps and brand identities",
-      "Served clients across retail, tech education, and startups"
+      "Formally certified in Graphic Design and Visual Communications",
+      "Advanced mastery of Adobe Illustrator, Photoshop, InDesign & Figma",
+      "Prepared for national competition representing Karachi in Islamabad"
     ],
   },
   {
@@ -51,9 +51,9 @@ export const experiences: Experience[] = [
     description: "Led programming classes for new learners. Taught Python, web development, and AI fundamentals through the Governor Initiative for AI, Web 3.0 & Metaverse.",
     href: "https://github.com/AliAskariGithub",
     achievements: [
-      "Mentored peers in Python and AI fundamentals",
-      "Led programming classes for 1 year",
-      "Helped students transition into tech careers"
+      "Mentored hundreds of students in Python and AI fundamentals",
+      "Led technical training sessions and problem-solving workshops",
+      "Helped students build practical software projects"
     ],
   },
 ];

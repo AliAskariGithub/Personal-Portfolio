@@ -2,25 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
-
 :root {
-  --shadow-card: 0px 18px 50px -24px #9d4cccbf;
-  --shadow-profile: 0px 30px 80px -46px rgba(157,76,204,0.55);
+  --bg: #0A0A0A;
+  --surface: #111111;
+  --accent: #FF492D;
+  --accent-soft: #FF6B52;
+  --shadow-card: 0px 18px 50px -24px rgba(255, 73, 45, 0.45);
+  --shadow-profile: 0px 30px 80px -46px rgba(255, 73, 45, 0.35);
 }
 
 html {
   scroll-behavior: smooth;
-  /* Enable iOS momentum scrolling */
   -webkit-overflow-scrolling: touch;
 }
 
 body {
   color: #ffffff;
-  background: #151312;
-  font-family: 'Poppins', sans-serif;
-  /* Prevent horizontal overflow on small screens */
-  overflow-x: hidden;
+  background: #0A0A0A;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+}
+
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none !important;
 }
 
 /* ---- Safe Area Support (notched iPhones) ---- */
@@ -55,11 +60,11 @@ body {
 }
 
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(157, 76, 204, 0.6);
+  background: rgba(255, 73, 45, 0.6);
 }
 
 .scrollbar-thumb-purple::-webkit-scrollbar-thumb {
-  background: rgba(157, 76, 204, 0.5);
+  background: rgba(255, 73, 45, 0.5);
 }
 
 .scrollbar-track-white\/5::-webkit-scrollbar-track {
@@ -78,12 +83,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(157, 76, 204, 0.5);
+  background: rgba(255, 73, 45, 0.45);
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(157, 76, 204, 0.8);
+  background: rgba(255, 73, 45, 0.8);
 }
 
 @layer utilities {
@@ -101,4 +106,41 @@ body {
     .xs\:w-\[180px\] { width: 180px; }
     .xs\:h-\[220px\] { height: 220px; }
   }
+}
+
+/* ---- React Bits StaggeredMenu Styles (moved from inline JSX to avoid SSR hydration mismatch) ---- */
+.sm-scope .sm-toggle:focus-visible { outline: 2px solid #FF492D; outline-offset: 4px; border-radius: 9999px; }
+.sm-scope .sm-toggle-textWrap { position: relative; margin-right: 0.25em; display: inline-block; height: 1em; overflow: hidden; white-space: nowrap; }
+.sm-scope .sm-toggle-textInner { display: flex; flex-direction: column; line-height: 1; }
+.sm-scope .sm-toggle-line { display: block; height: 1em; line-height: 1; }
+.sm-scope .staggered-menu-panel { position: absolute; top: 0; right: 0; width: clamp(320px, 42vw, 520px); height: 100%; }
+.sm-scope [data-position='left'] .staggered-menu-panel { right: auto; left: 0; }
+.sm-scope .sm-prelayers { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(320px, 42vw, 520px); pointer-events: none; z-index: 5; }
+.sm-scope [data-position='left'] .sm-prelayers { right: auto; left: 0; }
+.sm-scope .sm-prelayer { position: absolute; top: 0; right: 0; height: 100%; width: 100%; }
+.sm-scope .sm-socials-list .sm-socials-link { opacity: 1; transition: color 0.25s ease, opacity 0.25s ease; }
+.sm-scope .sm-socials-list:hover .sm-socials-link:not(:hover) { opacity: 0.35; }
+.sm-scope .sm-socials-list .sm-socials-link:hover,
+.sm-scope .sm-socials-list .sm-socials-link:focus-visible { opacity: 1; color: var(--sm-accent, #FF492D); }
+.sm-scope .sm-panel-item { font-size: clamp(2rem, 3.6vw, 3.35rem); white-space: nowrap; }
+.sm-scope .sm-panel-item:hover { color: var(--sm-accent, #FF492D); }
+.sm-scope .sm-panel-list[data-numbering] { counter-reset: smItem; }
+.sm-scope .sm-panel-list[data-numbering] .sm-panel-item::after {
+  counter-increment: smItem;
+  content: counter(smItem, decimal-leading-zero);
+  position: absolute;
+  top: 0.14em;
+  right: 0.2em;
+  font-family: var(--font-label), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sm-accent, #FF492D);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  user-select: none;
+  opacity: var(--sm-num-opacity, 0);
+}
+@media (max-width: 1024px) {
+  .sm-scope .staggered-menu-panel { width: 100%; left: 0; right: 0; }
+  .sm-scope .sm-prelayers { width: 100%; }
 }

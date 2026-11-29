@@ -9,16 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: '#151312',
-        purple: '#9D4CCC',
-        gray: '#998f8f',
-        'dark-gray': '#6a6b6e',
-        'soft-gray': 'rgba(182,180,189,0.20)',
+        bg: '#0A0A0A',
+        surface: '#111111',
+        accent: '#FF492D',
+        'accent-soft': '#FF6B52',
+        gray: '#9A9A9A',
+        'dark-gray': '#6A6B6E',
+        'soft-gray': 'rgba(255,255,255,0.08)',
       },
       fontFamily: {
-        poppins: ['Poppins', 'sans-serif'],
-        satoshi: ['Satoshi', 'sans-serif'],
-        inter: ['Inter', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-inter)', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        label: ['var(--font-label)', 'var(--font-inter)', 'sans-serif'],
       },
       screens: {
         xs: '480px',
@@ -27,8 +29,8 @@ const config: Config = {
         content: '1140px',
       },
       boxShadow: {
-        card: '0px 18px 50px -24px rgba(157,76,204,0.75)',
-        profile: '0px 30px 80px -46px rgba(157,76,204,0.55)',
+        card: '0px 18px 50px -24px rgba(255, 73, 45, 0.45)',
+        profile: '0px 30px 80px -46px rgba(255, 73, 45, 0.35)',
       },
     },
   },

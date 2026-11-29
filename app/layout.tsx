@@ -1,8 +1,32 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-import NavBar from "@/components/NavBar";
 import FloatingCTAs from "@/components/FloatingCTAs";
-import ScrollProgress from "@/components/ScrollProgress";
+import ScrollProgress from "@/components/layout/ScrollProgress";
+import CustomCursor from "@/components/layout/CustomCursor";
+import SiteNavigation from "@/components/layout/SiteNavigation";
+import Preloader from "@/components/layout/Preloader";
+
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "400 800",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const interTight = localFont({
+  src: "./fonts/inter-tight-latin.woff2",
+  weight: "500 800",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
+  weight: "400 700",
+  variable: "--font-label",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aliaskari.xyz/"),
@@ -23,7 +47,7 @@ export const metadata: Metadata = {
     site: "@aliaskaridev",
     title: "Ali Askari — Agentic AI Developer & Full-Stack Engineer",
     description: "Karachi-based Agentic AI Developer and Full-Stack Engineer building intelligent software, AI automation, and creative digital brands.",
-    images: ["/profile.jpg"],
+    images: ["/hero/hero-front.jpg"],
   },
   openGraph: {
     type: "website",
@@ -34,10 +58,10 @@ export const metadata: Metadata = {
     description: "Karachi-based Agentic AI Developer and Full-Stack Engineer building intelligent software, AI automation, and creative digital brands.",
     images: [
       {
-        url: "/profile.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Ali Askari — Agentic AI Developer",
+        url: "/hero/hero-front.jpg",
+        width: 1280,
+        height: 720,
+        alt: "Ali Askari — Agentic AI & Design Engineer",
       },
     ],
   },
@@ -67,26 +91,25 @@ export default function RootLayout({
       "https://x.com/aliaskaridev",
       "https://www.instagram.com/aliaskaridev",
       "https://www.facebook.com/aliaskaridev",
-      "https://www.nexugemagency.com",
     ],
-    worksFor: {
-      "@type": "Organization",
-      name: "NexuGem Agency",
-      url: "https://www.nexugemagency.com",
-    },
   };
 
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${inter.variable} ${interTight.variable} ${spaceGrotesk.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased bg-bg min-h-screen relative">
+      <body className="antialiased bg-bg text-white min-h-screen relative font-sans selection:bg-[#FF492D]/30 selection:text-white">
+        <Preloader />
+        <CustomCursor />
         <ScrollProgress />
-        <NavBar />
+        <SiteNavigation />
         {children}
         <FloatingCTAs />
       </body>

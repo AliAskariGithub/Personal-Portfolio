@@ -1,176 +1,158 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { ExternalLink, Zap, Cpu, TrendingUp, GitHub, ArrowLeft } from 'react-feather';
 import Image from 'next/image';
+import { ArrowUpRight, GitHub } from 'react-feather';
+import EditorialPageShell from '@/components/layout/PageShell';
+import AnimatedContent from '@/components/motion/AnimatedContent';
+import { EditorialDivider, EditorialEyebrow } from '@/components/motion/Primitives';
 import { caseStudies } from '@/data/caseStudies';
-import NavBar from '@/components/NavBar';
-import Footer from '@/components/Footer';
-import Link from 'next/link';
 
 export default function CaseStudiesClient() {
   return (
-    <>
-      <NavBar />
-      <main className="pt-[90px] sm:pt-[120px] lg:pt-[160px] pb-20 px-4 sm:px-6 lg:px-0">
-        <div className="max-w-[1140px] mx-auto">
-          {/* Back link */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4 }}
+    <EditorialPageShell
+      eyebrowPrimary="ENGINEERING DEEP DIVES"
+      eyebrowSecondary="ARCHITECTURE"
+      titleLines={['Production Case', 'Studies & Outcomes']}
+      description="Architectural breakdowns across agentic AI systems, real-time RAG pipelines, and full-stack software shipped to production."
+      stat={{ value: caseStudies.length, label: 'Detailed Breakdowns' }}
+    >
+      {/* Quick Jump Index Pills */}
+      <div className="flex flex-wrap gap-2 mb-12 pb-6 border-b border-black/[0.08]">
+        {caseStudies.map((cs, idx) => (
+          <a
+            key={cs.slug}
+            href={`#study-${cs.slug}`}
+            className="rounded-full bg-[#F5F5F5] hover:bg-[#0B0B0B] text-[#444444] hover:text-white border border-black/[0.06] px-4 py-2 font-label text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors"
           >
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-purple mb-8 hover:underline"
-            >
-              <ArrowLeft size={16} /> Back to home
-            </Link>
-          </motion.div>
+            0{idx + 1}. {cs.title}
+          </a>
+        ))}
+      </div>
 
-          <motion.section
-            className="mb-16"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
+      {/* Editorial Breakdown Stack */}
+      <AnimatedContent
+        distance={42}
+        blur={8}
+        duration={0.85}
+        stagger={0.12}
+        ease="power3.out"
+        threshold={0.1}
+        className="space-y-12"
+      >
+        {caseStudies.map((cs, idx) => (
+          <article
+            key={cs.slug}
+            id={`study-${cs.slug}`}
+            className="scroll-mt-24 rounded-2xl bg-[#F5F5F5] border border-black/[0.07] p-6 sm:p-10"
           >
-            <motion.h1
-              className="font-poppins font-bold text-white uppercase mb-6"
-              style={{ fontSize: 'clamp(48px, 7vw, 96px)', letterSpacing: '-0.04em' }}
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            >
-              CASE STUDIES
-            </motion.h1>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+              {/* Left Column: Title, Metric, Frame, Actions */}
+              <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <EditorialEyebrow primary={`CASE 0${idx + 1}`} className="mb-0" />
+                    {cs.outcomeMetric && (
+                      <span className="rounded-full bg-[#FF492D]/12 text-[#FF492D] px-3 py-1 font-label text-[10px] font-semibold uppercase tracking-[0.12em]">
+                        {cs.outcomeMetric}
+                      </span>
+                    )}
+                  </div>
 
-            <motion.p
-              className="font-poppins mb-12 max-w-2xl"
-              style={{ color: '#998f8f', fontSize: '18px', lineHeight: 1.7 }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              Deep dives into selected projects — the problems, the solutions, and the outcomes.
-            </motion.p>
+                  <h2 className="font-display font-medium text-[28px] sm:text-[36px] leading-[1.06] tracking-[-0.03em] text-[#0B0B0B]">
+                    {cs.title}
+                  </h2>
 
-            <div className="space-y-12">
-              {caseStudies.map((caseStudy, studyIndex) => (
-                <motion.div
-                  key={caseStudy.slug}
-                  className="rounded-2xl overflow-hidden border"
-                  style={{ borderColor: 'rgba(255,255,255,0.07)', background: 'rgba(182,180,189,0.05)' }}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.4 + studyIndex * 0.2, duration: 0.6 }}
-                >
-                  {/* Header with image */}
-                  <div className="relative h-56 md:h-72">
+                  <div className="relative aspect-[16/10] w-full rounded-[8px] overflow-hidden mt-6 bg-black/5 border border-black/[0.08] group">
                     <Image
-                      src={caseStudy.image}
-                      alt={caseStudy.title}
+                      src={cs.image}
+                      alt={cs.title}
                       fill
-                      className="object-cover"
+                      unoptimized={cs.image.startsWith('http')}
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-transparent" />
-                    <div className="absolute bottom-6 left-6 right-6">
-                      <h3 className="font-poppins font-bold text-white text-2xl md:text-3xl">
-                        {caseStudy.title}
-                      </h3>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-3 pt-2">
+                  {cs.liveUrl && (
+                    <a
+                      href={cs.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#0B0B0B] hover:bg-[#FF492D] text-white px-5 py-2.5 font-label text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors group"
+                    >
+                      <span>View Project</span>
+                      <ArrowUpRight
+                        size={13}
+                        className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                      />
+                    </a>
+                  )}
+                  {cs.githubUrl && (
+                    <a
+                      href={cs.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-black/15 hover:border-black/40 px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0B0B0B] transition-colors"
+                    >
+                      <GitHub size={13} className="text-[#FF492D]" />
+                      <span>Source Code</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {/* Right Column: Problem / Build / Outcome */}
+              <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+                <div className="space-y-6">
+                  <div>
+                    <div className="font-label text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#FF492D] mb-2">
+                      01 / Problem Statement
                     </div>
+                    <p className="font-sans text-[14.5px] text-[#3A3A3A] leading-[1.65]">
+                      {cs.problem}
+                    </p>
                   </div>
 
-                  {/* Content */}
-                  <div className="p-6 space-y-6">
-                    {/* Problem */}
-                    <motion.div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-purple/20 flex items-center justify-center">
-                          <Zap size={16} className="text-purple" />
-                        </div>
-                        <h4 className="font-poppins font-semibold text-white text-lg">The Problem</h4>
-                      </div>
-                      <p className="font-poppins text-sm leading-relaxed pl-10" style={{ color: '#b5b0b0' }}>
-                        {caseStudy.problem}
-                      </p>
-                    </motion.div>
+                  <EditorialDivider />
 
-                    {/* Build */}
-                    <motion.div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-purple/20 flex items-center justify-center">
-                          <Cpu size={16} className="text-purple" />
-                        </div>
-                        <h4 className="font-poppins font-semibold text-white text-lg">What Was Built</h4>
-                      </div>
-                      <p className="font-poppins text-sm leading-relaxed pl-10" style={{ color: '#b5b0b0' }}>
-                        {caseStudy.build}
-                      </p>
-                    </motion.div>
-
-                    {/* Outcome */}
-                    <motion.div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="w-8 h-8 rounded-lg bg-purple/20 flex items-center justify-center">
-                          <TrendingUp size={16} className="text-purple" />
-                        </div>
-                        <h4 className="font-poppins font-semibold text-white text-lg">The Outcome</h4>
-                      </div>
-                      <p className="font-poppins text-sm leading-relaxed pl-10" style={{ color: '#b5b0b0' }}>
-                        {caseStudy.outcome}
-                      </p>
-                    </motion.div>
-
-                    {/* Technologies */}
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {caseStudy.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-xs px-3 py-1 rounded-full font-inter"
-                          style={{
-                            background: 'rgba(157,76,204,0.15)',
-                            color: '#c47ef5'
-                          }}
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                  <div>
+                    <div className="font-label text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#FF492D] mb-2">
+                      02 / Engineering Build
                     </div>
-
-                    {/* Links */}
-                    <div className="flex gap-4 pt-2">
-                      {caseStudy.liveUrl && (
-                        <a
-                          href={caseStudy.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-purple text-sm font-medium hover:underline"
-                        >
-                          <ExternalLink size={14} />
-                          View Project
-                        </a>
-                      )}
-                      {caseStudy.githubUrl && (
-                        <a
-                          href={caseStudy.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-purple text-sm font-medium hover:underline"
-                        >
-                          <GitHub size={14} />
-                          Source Code
-                        </a>
-                      )}
-                    </div>
+                    <p className="font-sans text-[14.5px] text-[#3A3A3A] leading-[1.65]">
+                      {cs.build}
+                    </p>
                   </div>
-                </motion.div>
-              ))}
+
+                  <EditorialDivider />
+
+                  <div>
+                    <div className="font-label text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#FF492D] mb-2">
+                      03 / Measured Outcome
+                    </div>
+                    <p className="font-sans text-[14.5px] font-medium text-[#0B0B0B] leading-[1.65]">
+                      {cs.outcome}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-3">
+                  {cs.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full bg-white border border-black/[0.08] px-3 py-1 font-label text-[10.5px] font-medium uppercase tracking-[0.06em] text-[#444444]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-          </motion.section>
-
-          <Footer />
-        </div>
-      </main>
-    </>
+          </article>
+        ))}
+      </AnimatedContent>
+    </EditorialPageShell>
   );
 }
