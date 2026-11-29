@@ -511,7 +511,8 @@ const Orb = ({
       const s = settingsRef.current;
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      const isCompactViewport = typeof window !== 'undefined' && window.innerWidth < 768;
+      const ratio = Math.min(s.dpr || window.devicePixelRatio || 1, isCompactViewport ? 1.15 : 2);
       view.width = width;
       view.height = height;
       canvas.width = Math.max(1, Math.round(width * ratio));

@@ -122,7 +122,10 @@ html.custom-cursor-active * {
 .sm-scope .sm-socials-list:hover .sm-socials-link:not(:hover) { opacity: 0.35; }
 .sm-scope .sm-socials-list .sm-socials-link:hover,
 .sm-scope .sm-socials-list .sm-socials-link:focus-visible { opacity: 1; color: var(--sm-accent, #FF492D); }
-.sm-scope .sm-panel-item { font-size: clamp(2rem, 3.6vw, 3.35rem); white-space: nowrap; }
+.sm-scope .sm-panel-item { font-size: clamp(1.5rem, 6.2vw, 3.35rem); white-space: nowrap; }
+@media (min-width: 768px) {
+  .sm-scope .sm-panel-item { font-size: clamp(2rem, 3.6vw, 3.35rem); }
+}
 .sm-scope .sm-panel-item:hover { color: var(--sm-accent, #FF492D); }
 .sm-scope .sm-panel-list[data-numbering] { counter-reset: smItem; }
 .sm-scope .sm-panel-list[data-numbering] .sm-panel-item::after {

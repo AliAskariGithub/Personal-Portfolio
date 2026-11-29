@@ -120,7 +120,7 @@ export default function EditorialTestimonialsFaqContact() {
                   animated={idx === 0}
                   className="h-full group border border-black/[0.08] shadow-[0_8px_30px_-10px_rgba(0,0,0,0.06)]"
                 >
-                  <blockquote className="relative flex flex-col justify-between h-full p-7 sm:p-9 overflow-hidden">
+                  <blockquote className="relative flex flex-col justify-between h-full p-5 sm:p-9 overflow-hidden">
                     {/* Subtle warm orange ambient spotlight */}
                     <div
                       aria-hidden="true"
@@ -375,7 +375,7 @@ export default function EditorialTestimonialsFaqContact() {
                   >
                     <Mail size={14} className="text-[#FF492D]" />
                   </EditorialIconPop>
-                  <span className="font-medium">syedaliaskrizaidi1@gmail.com</span>
+                  <span className="font-medium break-all">syedaliaskrizaidi1@gmail.com</span>
                 </motion.a>
 
                 <motion.div

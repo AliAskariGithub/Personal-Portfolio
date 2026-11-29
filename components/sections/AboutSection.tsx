@@ -192,34 +192,36 @@ function AnimatedStatCard({ item, index }: { item: StatItem; index: number }) {
           className="relative min-h-screen flex flex-col justify-center bg-[#FDFDFD] text-[#0B0B0B] pt-10 sm:pt-16 lg:pt-20 pb-16 sm:pb-24"
         >
           {/* Full-Width Interactive 3D Lanyard attached directly to top edge */}
-          <div className="absolute top-0 left-0 right-0 h-[680px] sm:h-[740px] z-20">
-            <Lanyard
-              frontImage="/About.jpeg"
-              backImage="/profile.jpg"
-              cardColor="#ff451f"
-              finish="matte"
-              cornerRadius={0.2}
-              anchor={isMobile ? 'center' : 0.19}
-              strapColor="#ff451f"
-              strapWidth={0.7}
-              strapLength={isMobile ? 0.16 : 0.18}
-              size={isMobile ? 0.42 : 0.44}
-              metal="graphite"
-              breeze={0.45}
-              interactive
-              intro
-            />
+          <div className="pointer-events-none absolute top-0 left-0 right-0 h-[370px] sm:h-[480px] md:h-[740px] z-20">
+            <div className="w-full h-full pointer-events-auto">
+              <Lanyard
+                frontImage="/About.jpeg"
+                backImage="/profile.jpg"
+                cardColor="#ff451f"
+                finish="matte"
+                cornerRadius={0.2}
+                anchor={isMobile ? 'center' : 0.19}
+                strapColor="#ff451f"
+                strapWidth={0.7}
+                strapLength={isMobile ? 0.14 : 0.18}
+                size={isMobile ? 0.4 : 0.44}
+                metal="graphite"
+                breeze={isMobile ? 0 : 0.45}
+                interactive
+                intro
+              />
+            </div>
           </div>
 
           <div className="w-full max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14">
             {/* Top Asymmetric Portrait + Scroll-Reveal Bio */}
             <div
               ref={bioRef}
-              className="flex flex-col md:flex-row items-start gap-12 lg:gap-20 xl:gap-28"
+              className="flex flex-col md:flex-row items-start gap-10 lg:gap-20 xl:gap-28"
             >
               {/* Left Spacer + Caption Strip */}
-              <div className="relative w-full max-w-[330px] sm:max-w-[350px] md:w-[300px] lg:w-[350px] shrink-0 pointer-events-none">
-                <div className="h-[340px] md:h-[400px] w-full" aria-hidden="true" />
+              <div className="relative w-full max-w-[330px] sm:max-w-[350px] md:w-[300px] lg:w-[350px] mx-auto md:mx-0 shrink-0 pointer-events-none">
+                <div className="h-[340px] sm:h-[380px] md:h-[400px] w-full" aria-hidden="true" />
 
                 {/* Clean Architectural Caption Strip */}
                 <motion.div
@@ -379,7 +381,7 @@ function AnimatedStatCard({ item, index }: { item: StatItem; index: number }) {
         </div>
 
         {/* 4-Column Live Metrics Strip */ }
-      <div className="relative z-30 pointer-events-auto mt-20 sm:mt-28 lg:mt-32 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+      <div className="relative z-30 pointer-events-auto mt-16 sm:mt-24 lg:mt-32 grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-8 sm:gap-x-8 sm:gap-y-12">
         {stats.map((item, idx) => (
           <AnimatedStatCard key={item.label} item={item} index={idx} />
         ))}

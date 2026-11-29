@@ -185,7 +185,7 @@ export default function EditorialJourneyAndCraft() {
                   fillOpacity={0.18}
                   animated
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-6 sm:p-10">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 p-5 sm:p-10">
                     <div className="lg:col-span-5 flex flex-col justify-between gap-6">
                       <div>
                         {activeCase.outcomeMetric && (
@@ -505,7 +505,7 @@ export default function EditorialJourneyAndCraft() {
                     key={cat.key}
                     type="button"
                     onClick={() => setActiveToolCat(cat.key)}
-                    className={`rounded-full px-4 py-1.5 font-label text-[11px] uppercase tracking-[0.08em] font-semibold transition-all duration-300 ${active
+                    className={`rounded-full px-3 sm:px-4 py-1.5 font-label text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] font-semibold transition-all duration-300 ${active
                       ? 'bg-[#FF492D] text-white'
                       : 'bg-white/[0.07] border border-white/[0.08] text-white/65 hover:bg-white/[0.14] hover:text-white'
                       }`}
@@ -528,7 +528,7 @@ export default function EditorialJourneyAndCraft() {
                 ease="power3.out"
                 threshold={0.12}
                 trigger={activeToolCat === 'frontend' ? 'scroll' : 'mount'}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5"
               >
                 {filteredTools.map((tool, idx) => (
                   <ToolBadge

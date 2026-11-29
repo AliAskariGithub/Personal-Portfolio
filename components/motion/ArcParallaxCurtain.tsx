@@ -40,7 +40,7 @@ export default function ArcParallaxCurtain({ children }: { children: ReactNode }
   return (
     <div
       ref={curtainRef}
-      className="relative z-20 -mt-[55vh] sm:-mt-[68vh] bg-[#FDFDFD] text-[#0B0B0B] selection:bg-[#FF492D]/20 selection:text-[#0B0B0B]"
+      className="relative z-20 -mt-[34vh] sm:-mt-[55vh] lg:-mt-[68vh] bg-[#FDFDFD] text-[#0B0B0B] selection:bg-[#FF492D]/20 selection:text-[#0B0B0B]"
     >
       {/* Sculptural Trending SVG Arc Horizon Overlaying the Sticky Hero — zero downward shadow bleed */}
       <div

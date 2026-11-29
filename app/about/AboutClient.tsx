@@ -241,7 +241,7 @@ export default function AboutClient() {
     >
       <div className="relative">
         {/* Full-Width Interactive 3D Lanyard attached directly to top edge of #page-surface (non-sticky) */}
-        <div className="pointer-events-none absolute -top-12 sm:-top-16 left-1/2 -translate-x-1/2 z-20 h-[680px] sm:h-[780px] w-screen">
+        <div className="pointer-events-none absolute -top-12 sm:-top-16 left-0 right-0 w-full z-20 h-[390px] sm:h-[480px] lg:h-[780px]">
           <div className="w-full h-full pointer-events-auto">
             <Lanyard
               frontImage="/About.jpeg"
@@ -252,10 +252,10 @@ export default function AboutClient() {
               anchor={isMobile ? 'center' : 0.19}
               strapColor="#ff451f"
               strapWidth={0.7}
-              strapLength={isMobile ? 0.15 : 0.17}
+              strapLength={isMobile ? 0.14 : 0.17}
               size={isMobile ? 0.4 : 0.43}
               metal="graphite"
-              breeze={0.45}
+              breeze={isMobile ? 0 : 0.45}
               interactive
               intro
             />
@@ -264,12 +264,12 @@ export default function AboutClient() {
 
         <div className="relative z-10 pointer-events-none">
           {/* ─── Top Editorial Portrait Spacer + Scroll Scrub Story ─── */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-4 lg:self-stretch">
-              <div className="h-[340px] lg:h-[400px] w-full max-w-[360px]" aria-hidden="true" />
+              <div className="h-[340px] sm:h-[400px] w-full max-w-[360px] mx-auto lg:mx-0" aria-hidden="true" />
 
               <div className="lg:sticky lg:top-24">
-                <div className="mt-3 max-w-[360px] flex items-center justify-between font-label text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">
+                <div className="mt-3 max-w-[360px] mx-auto lg:mx-0 flex items-center justify-between font-label text-[10px] font-semibold uppercase tracking-[0.14em] text-[#666666]">
                   <span className="inline-flex items-center gap-1.5 text-[#0B0B0B]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#FF492D]" />
                     Ali Askari
@@ -278,7 +278,7 @@ export default function AboutClient() {
                 </div>
 
                 {/* Highlight Badges */}
-                <div className="mt-6 max-w-[360px] space-y-2.5">
+                <div className="mt-6 max-w-[360px] mx-auto lg:mx-0 space-y-2.5">
                   {[
                     { icon: BiRocket, text: 'Agentic AI & Full-Stack @ GIAIC (2023)' },
                     { icon: Feather, text: '4th Position — National World Shanghai 2026' },

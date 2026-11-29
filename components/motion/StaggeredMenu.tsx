@@ -466,7 +466,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         </div>
 
         <header
-          className="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between px-6 sm:px-10 md:px-14 lg:px-16 pt-7 sm:pt-9 bg-transparent pointer-events-none z-20"
+          className="staggered-menu-header absolute top-0 left-0 w-full flex items-center justify-between px-5 sm:px-8 lg:px-14 pt-8 sm:pt-12 bg-transparent pointer-events-none z-20"
           aria-label="Main navigation header"
         >
           <div className="sm-logo flex items-center select-none" aria-label="Logo">
@@ -485,7 +485,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
 
           <button
             ref={toggleBtnRef}
-            className={`sm-toggle relative inline-flex items-center gap-2 font-label text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.1em] leading-none cursor-pointer pointer-events-auto mr-6 sm:mr-10 lg:mr-12 rounded-full px-4 py-2 border backdrop-blur-md transition-colors duration-200 ${
+            className={`sm-toggle relative inline-flex items-center gap-2 font-label text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.1em] leading-none cursor-pointer pointer-events-auto mr-0 sm:mr-2 lg:mr-4 rounded-full px-4 py-2 border backdrop-blur-md transition-colors duration-200 ${
               open
                 ? 'bg-transparent border-transparent text-[#0B0B0B]'
                 : menuButtonColor === '#0B0B0B'

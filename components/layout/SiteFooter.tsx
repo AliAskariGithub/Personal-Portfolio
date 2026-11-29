@@ -46,9 +46,9 @@ export default function Footer({ variant: _variant = 'dark' }: { variant?: 'dark
       id="site-footer"
       ref={footerRef}
       data-cursor-bg="dark"
-      className="relative w-full min-h-screen flex flex-col justify-between bg-[#000000] text-white border-t border-white/[0.08] overflow-hidden"
+      className="relative w-full min-h-fit lg:min-h-screen flex flex-col justify-between bg-[#000000] text-white border-t border-white/[0.08] overflow-hidden"
     >
-      <div className="w-full flex-1 max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 pt-20 sm:pt-28 lg:pt-32 pb-6 sm:pb-8 flex flex-col justify-between">
+      <div className="w-full flex-1 max-w-[1440px] mx-auto px-5 sm:px-10 md:px-14 lg:px-16 pt-16 sm:pt-24 lg:pt-32 pb-20 sm:pb-8 flex flex-col justify-between">
         {/* ─── Top Two-Column Editorial Split (Matches Footer Section.mp4) ─── */}
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-14 md:gap-12">
           {/* Left: 2-Line Headline + Dual Outlined Pill CTAs */}
@@ -164,7 +164,7 @@ export default function Footer({ variant: _variant = 'dark' }: { variant?: 'dark
           aria-label="Ali Askari"
           className="mt-16 sm:mt-24 lg:mt-28 w-full select-none pt-2 pb-1 overflow-x-clip"
         >
-          <div className="flex items-baseline justify-between w-full whitespace-nowrap font-display font-extrabold uppercase text-white tracking-[-0.02em] leading-[1.04] text-[clamp(2.5rem,12.5vw,10.8rem)]">
+          <div className="flex items-baseline justify-between w-full whitespace-nowrap font-display font-extrabold uppercase text-white tracking-[-0.02em] leading-[1.04] text-[clamp(1.7rem,11.2vw,10.8rem)]">
             {WORDMARK_CHARS.map((char, idx) => (
               <span
                 key={`${char}-${idx}`}

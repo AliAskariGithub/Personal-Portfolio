@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode, useRef } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowLeft } from 'react-feather';
@@ -48,6 +48,15 @@ export default function EditorialPageShell({
 }: EditorialPageShellProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: headerRef,
@@ -60,19 +69,23 @@ export default function EditorialPageShell({
     restDelta: 0.0005,
   });
 
-  // Header gently recedes in depth as the page surface scrolls over it
+  // Header gently recedes in depth on md+ as the page surface scrolls over it
   const headerScale = useTransform(smoothStack, [0, 1], [1, 0.94]);
   const headerOpacity = useTransform(smoothStack, [0, 0.85, 1], [1, 0.65, 0.35]);
   const headerY = useTransform(smoothStack, [0, 1], ['0%', '16%']);
 
   return (
     <div ref={containerRef} className="relative min-h-screen bg-[#0A0A0A]">
-      {/* ─── Obsidian Atmospheric Editorial Header with Sticky Parallax Stack ─── */}
+      {/* ─── Obsidian Atmospheric Editorial Header with Sticky Parallax Stack on md+ ─── */}
       <motion.header
         ref={headerRef}
         data-cursor-bg="dark"
-        style={{ scale: headerScale, opacity: headerOpacity, y: headerY, transformOrigin: 'top center' }}
-        className="sticky top-0 z-10 bg-[#0A0A0A] text-white pt-10 sm:pt-14 pb-36 sm:pb-48 will-change-transform"
+        style={
+          isMobile
+            ? undefined
+            : { scale: headerScale, opacity: headerOpacity, y: headerY, transformOrigin: 'top center' }
+        }
+        className="relative md:sticky md:top-0 z-10 bg-[#0A0A0A] text-white pt-9 sm:pt-14 pb-20 sm:pb-36 md:pb-48 will-change-transform"
       >
         {/* Overflow-hidden Ambient Background Layer */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">

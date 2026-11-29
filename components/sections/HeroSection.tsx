@@ -13,14 +13,27 @@ export default function HeroSection() {
   const durationRef = useRef<number>(5.0);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [techTextActive, setTechTextActive] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
-  // Wait ~2.8s for initial Preloader + Hero reveal to settle, then engage interactive TechText
   useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  // Wait ~2.8s for initial Preloader + Hero reveal to settle, then engage interactive TechText on tablet/desktop
+  useEffect(() => {
+    if (isMobile) {
+      setTechTextActive(false);
+      return;
+    }
     const timer = window.setTimeout(() => {
       setTechTextActive(true);
     }, 2800);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [isMobile]);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -42,7 +55,7 @@ export default function HeroSection() {
   const stageOpacity = useTransform(smoothProgress, [0.58, 1], [1, 0.32]);
   const scrimOpacity = useTransform(smoothProgress, [0.56, 0.98], [0, 0.65]);
 
-  // Smooth rAF interpolation loop scrubbing single all-intra MP4 video cleanly across [0..0.72]
+  // On-demand rAF interpolation loop scrubbing single all-intra MP4 video cleanly without burning idle CPU/GPU
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -51,7 +64,6 @@ export default function HeroSection() {
       if (video.duration && Number.isFinite(video.duration)) {
         durationRef.current = video.duration;
       }
-      // Ensure frame 0 renders crisply on mobile Safari & Chromium without waiting for playback
       try {
         video.currentTime = 0.01;
       } catch {
@@ -65,6 +77,38 @@ export default function HeroSection() {
       video.addEventListener('loadedmetadata', handleMetadata);
     }
 
+    let rafId = 0;
+    let lastSeekTs = 0;
+    let inView = true;
+
+    const intersection = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView && !rafId && Math.abs(targetTimeRef.current - currentTimeRef.current) > 0.002) {
+        rafId = requestAnimationFrame(renderTick);
+      }
+    });
+    if (containerRef.current) {
+      intersection.observe(containerRef.current);
+    }
+
+    const renderTick = (now: number) => {
+      rafId = 0;
+      if (!inView) return;
+      const vid = videoRef.current;
+      const diff = targetTimeRef.current - currentTimeRef.current;
+      if (Math.abs(diff) <= 0.002) return;
+
+      if (vid && vid.readyState >= 2) {
+        const minSeekInterval = window.innerWidth < 768 ? 32 : 0;
+        if (now - lastSeekTs >= minSeekInterval && !vid.seeking) {
+          currentTimeRef.current += diff * (window.innerWidth < 768 ? 0.24 : 0.16);
+          vid.currentTime = currentTimeRef.current;
+          lastSeekTs = now;
+        }
+      }
+      rafId = requestAnimationFrame(renderTick);
+    };
+
     const unsubscribeScroll = scrollYProgress.on('change', (latest) => {
       if (latest > 0.02) {
         setHasScrolled(true);
@@ -72,27 +116,14 @@ export default function HeroSection() {
       const norm = Math.min(1, Math.max(0, latest / 0.72));
       const maxT = Math.max(0.1, durationRef.current - 0.04);
       targetTimeRef.current = Math.min(maxT, Math.max(0.01, norm * maxT));
+      if (inView && !rafId && Math.abs(targetTimeRef.current - currentTimeRef.current) > 0.002) {
+        rafId = requestAnimationFrame(renderTick);
+      }
     });
 
-    let rafId = 0;
-    const renderTick = () => {
-      const vid = videoRef.current;
-      if (vid && vid.readyState >= 2) {
-        const diff = targetTimeRef.current - currentTimeRef.current;
-        if (Math.abs(diff) > 0.002) {
-          currentTimeRef.current += diff * 0.16;
-          if (!vid.seeking) {
-            vid.currentTime = currentTimeRef.current;
-          }
-        }
-      }
-      rafId = requestAnimationFrame(renderTick);
-    };
-
-    rafId = requestAnimationFrame(renderTick);
-
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
+      intersection.disconnect();
       unsubscribeScroll();
       video.removeEventListener('loadedmetadata', handleMetadata);
     };
@@ -110,7 +141,7 @@ export default function HeroSection() {
       id="hero"
       ref={containerRef}
       aria-label="Ali Askari — Agentic AI & Design Engineer Hero"
-      className="relative z-0 w-full h-[255vh] sm:h-[285vh] bg-[#0A0A0A]"
+      className="relative z-0 w-full h-[185vh] sm:h-[245vh] lg:h-[285vh] bg-[#0A0A0A]"
     >
       {/* Sticky Full-Viewport Editorial Stage */}
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#0A0A0A]">
@@ -155,22 +186,26 @@ export default function HeroSection() {
         />
 
         {/* ── Foreground Editorial UI Overlay (1:1 Reference Video Layout) ── */}
-        <div className="relative z-10 h-full w-full max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 lg:px-16 pt-8 sm:pt-10 lg:pt-12 pb-8 sm:pb-10 lg:pb-12 flex flex-col justify-between">
-          {/* TOP LEFT: Oversized Display Wordmark ("Ali Askari®") transitioning into Interactive TechText after ~2.8s */}
-          <div className="pr-10 relative">
+        <div className="relative z-10 h-full w-full max-w-[1440px] mx-auto px-5 sm:px-10 md:px-14 lg:px-16 pt-7 sm:pt-10 lg:pt-12 pb-20 sm:pb-10 lg:pb-12 flex flex-col justify-between">
+          {/* TOP LEFT: Oversized Display Wordmark ("Ali Askari®") transitioning into Interactive TechText after ~2.8s on desktop */}
+          <div className="pr-14 sm:pr-12 relative">
             <motion.h1
               className="font-display font-bold text-white tracking-[-0.04em] leading-[1.02] select-none flex items-start transition-opacity duration-500"
               style={{
-                fontSize: 'clamp(48px, 8.8vw, 134px)',
-                opacity: techTextActive ? 0 : 1,
-                pointerEvents: techTextActive ? 'none' : 'auto',
+                fontSize: 'clamp(40px, 10.5vw, 134px)',
+                opacity: techTextActive && !isMobile ? 0 : 1,
+                pointerEvents: techTextActive && !isMobile ? 'none' : 'auto',
               }}
               initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0.4 }}
               animate={{
                 clipPath: 'inset(0 0% 0 0)',
-                opacity: techTextActive ? 0 : 1,
+                opacity: techTextActive && !isMobile ? 0 : 1,
               }}
-              transition={{ delay: techTextActive ? 0 : 0.35, duration: techTextActive ? 0.45 : 0.95, ease: [0.22, 1, 0.36, 1] }}
+              transition={{
+                delay: techTextActive && !isMobile ? 0 : 0.35,
+                duration: techTextActive && !isMobile ? 0.45 : 0.95,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               <span>Ali Askari</span>
               <motion.sup
@@ -183,12 +218,12 @@ export default function HeroSection() {
               </motion.sup>
             </motion.h1>
 
-            {techTextActive && (
+            {techTextActive && !isMobile && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-0 -top-2 sm:-top-3 w-[min(92vw,760px)] h-[110px] sm:h-[145px] lg:h-[185px] font-display z-20"
+                className="hidden md:block absolute left-0 -top-2 sm:-top-3 w-[min(92vw,760px)] h-[145px] lg:h-[185px] font-display z-20"
               >
                 <TechText
                   text="Ali Askari"
@@ -213,25 +248,25 @@ export default function HeroSection() {
           </div>
 
           {/* BOTTOM ROW: Role Headline + CTA (Left) & Two Accented Pillars (Right) */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 lg:gap-12 pr-7 sm:pr-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-7 lg:gap-12 pr-6 sm:pr-12">
             {/* Bottom-Left Column */}
             <div className="max-w-xl">
               <motion.h2
                 className="font-display font-bold text-white tracking-[-0.03em] leading-[1.1]"
-                style={{ fontSize: 'clamp(22px, 2.95vw, 44px)' }}
+                style={{ fontSize: 'clamp(20px, 4.6vw, 44px)' }}
                 initial={{ opacity: 0, y: 26 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.0, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="block whitespace-nowrap">Agentic AI Engineer</span>
-                <span className="block whitespace-nowrap">
+                <span className="block sm:whitespace-nowrap">Agentic AI Engineer</span>
+                <span className="block sm:whitespace-nowrap">
                   <span className="text-[#FF492D] font-semibold">&amp;</span>{' '}
                   Full-Stack Developer
                 </span>
               </motion.h2>
 
               <motion.p
-                className="font-sans text-white/60 text-[13px] sm:text-[14px] tracking-[-0.01em] mt-2.5 mb-5"
+                className="font-sans text-white/65 text-[12.5px] sm:text-[14px] tracking-[-0.01em] mt-2 mb-4 sm:mt-2.5 sm:mb-5 max-w-[34ch] sm:max-w-none"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.25, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -243,14 +278,14 @@ export default function HeroSection() {
               <motion.button
                 type="button"
                 onClick={scrollToContact}
-                className="group inline-flex items-center gap-4 rounded-full bg-[#FF492D] hover:bg-[#ff5c42] pl-5 pr-1.5 py-1.5 transition-all duration-300 shadow-[0_12px_36px_-8px_rgba(255,73,45,0.55)] cursor-pointer"
+                className="group inline-flex items-center gap-3.5 sm:gap-4 rounded-full bg-[#FF492D] hover:bg-[#ff5c42] pl-4 sm:pl-5 pr-1.5 py-1.5 transition-all duration-300 shadow-[0_12px_36px_-8px_rgba(255,73,45,0.55)] cursor-pointer"
                 initial={{ opacity: 0, y: 18, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ delay: 1.5, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.97 }}
               >
-                <span className="font-label font-semibold text-white text-[12px] sm:text-[12.5px] uppercase tracking-[0.1em]">
+                <span className="font-label font-semibold text-white text-[11.5px] sm:text-[12.5px] uppercase tracking-[0.1em]">
                   Book a Call
                 </span>
                 <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#FF492D] transition-transform duration-300 group-hover:translate-x-0.5">
@@ -260,7 +295,7 @@ export default function HeroSection() {
             </div>
 
             {/* Bottom-Right Two Pillars */}
-            <div className="grid grid-cols-2 gap-6 sm:gap-10 w-full lg:max-w-[520px]">
+            <div className="grid grid-cols-2 gap-4 sm:gap-10 w-full lg:max-w-[520px] pr-12 sm:pr-0">
               {/* Pillar 1 */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}

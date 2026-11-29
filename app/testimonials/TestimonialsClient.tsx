@@ -47,7 +47,7 @@ export default function TestimonialsClient() {
               animated={idx < 2}
               className="h-full group border border-black/[0.08] shadow-[0_8px_30px_-10px_rgba(0,0,0,0.06)]"
             >
-              <blockquote className="relative flex flex-col justify-between h-full p-7 sm:p-9 overflow-hidden">
+              <blockquote className="relative flex flex-col justify-between h-full p-5 sm:p-9 overflow-hidden">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-[#FF492D]/[0.04] group-hover:bg-[#FF492D]/[0.08] blur-[50px] transition-colors duration-500"

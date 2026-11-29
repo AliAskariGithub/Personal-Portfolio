@@ -139,7 +139,7 @@ export default function EditorialServicesSection() {
                   introDelay={idx * 90}
                   className="w-full h-full border border-black/[0.06] hover:border-[#0B0B0B] transition-colors duration-300"
                 >
-                  <div className="p-7 sm:p-9 w-full h-full flex flex-col justify-between gap-7">
+                  <div className="p-5 sm:p-9 w-full h-full flex flex-col justify-between gap-6 sm:gap-7">
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-6">
                         <div className="flex items-center gap-3">

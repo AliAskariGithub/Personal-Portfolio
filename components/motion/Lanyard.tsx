@@ -1413,7 +1413,8 @@ const Lanyard = ({
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const maxRatio = view.width < 768 ? 1.15 : 2;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxRatio));
       renderer.setSize(view.width, view.height, false);
       apply();
       render();

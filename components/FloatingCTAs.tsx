@@ -949,7 +949,7 @@ export default function FloatingCTAs() {
         {isOpen && (
           <motion.aside
             aria-label="Ali's AI Agent"
-            className="fixed inset-y-0 right-0 z-[60] h-[100dvh] w-full sm:w-[440px] lg:w-[clamp(440px,38.5vw,600px)] flex flex-col bg-[#0E0E10]/95 backdrop-blur-2xl border-l border-white/[0.09] shadow-[-24px_0_80px_-12px_rgba(0,0,0,0.85)] overflow-hidden"
+            className="fixed inset-y-0 right-0 z-[60] h-[100dvh] w-full sm:w-[440px] lg:w-[clamp(440px,38.5vw,600px)] flex flex-col bg-[#0E0E10]/[0.97] md:bg-[#0E0E10]/95 backdrop-blur-md md:backdrop-blur-2xl border-l border-white/[0.09] shadow-[-24px_0_80px_-12px_rgba(0,0,0,0.85)] overflow-hidden"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}

@@ -1,11 +1,20 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import Image from 'next/image';
 
 export default function EditorialStatementSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -22,7 +31,7 @@ export default function EditorialStatementSection() {
   const headlineOpacity = useTransform(smoothProgress, [0.08, 0.24, 0.85, 0.96], [0.25, 1, 1, 0.25]);
   const headlineScale = useTransform(smoothProgress, [0.08, 0.26, 0.84], [0.92, 1, 1]);
 
-  // Smooth rapid vertical parallax glide over the sticky headline (matches t=10.34s -> 13.27s)
+  // Smooth vertical parallax glide over sticky headline on tablet/desktop (zero overlap on mobile)
   const leftCardY = useTransform(smoothProgress, [0.22, 0.88], [160, -210]);
   const rightCardY = useTransform(smoothProgress, [0.26, 0.92], [230, -250]);
 
@@ -31,13 +40,13 @@ export default function EditorialStatementSection() {
       ref={containerRef}
       data-cursor-bg="dark"
       aria-label="Design & engineering philosophy"
-      className="relative bg-[#000000] text-white min-h-[165vh] lg:min-h-[185vh] pt-14 sm:pt-20 pb-20 sm:pb-28 border-t border-white/[0.08]"
+      className="relative bg-[#000000] text-white min-h-fit md:min-h-[165vh] lg:min-h-[185vh] py-16 sm:py-20 md:pt-20 md:pb-28 border-t border-white/[0.08] overflow-x-clip"
     >
-      {/* Sticky Display Typography Layer with Optical Difference Blend */}
-      <div className="sticky top-0 h-screen flex items-center justify-center pointer-events-none z-20 px-5 sm:px-8 mix-blend-difference">
+      {/* Sticky Display Typography Layer with Optical Difference Blend on md+, clean stacked headline on mobile */}
+      <div className="md:sticky md:top-0 md:h-screen flex items-center md:justify-center pointer-events-none z-20 px-5 sm:px-8 mb-10 md:mb-0 md:mix-blend-difference">
         <motion.h2
-          style={{ opacity: headlineOpacity, scale: headlineScale }}
-          className="font-display font-medium text-white text-[clamp(44px,7.3vw,108px)] leading-[1.02] tracking-[-0.04em] select-none max-w-[920px] will-change-transform"
+          style={isMobile ? undefined : { opacity: headlineOpacity, scale: headlineScale }}
+          className="font-display font-medium text-white text-[clamp(36px,9vw,108px)] md:text-[clamp(44px,7.3vw,108px)] leading-[1.02] tracking-[-0.04em] select-none max-w-[920px] will-change-transform"
         >
           <span className="block">Simplicity</span>
           <span className="block">through code</span>
@@ -46,11 +55,11 @@ export default function EditorialStatementSection() {
       </div>
 
       {/* Asymmetric Parallax Visual Media Layer */}
-      <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14 -mt-[34vh] sm:-mt-[30vh]">
+      <div className="relative z-10 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14 md:-mt-[30vh]">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-9 items-start">
           {/* Left Studio Showcase Frame — Bright #E8EAEE Studio Backing for Authentic optical difference */}
           <motion.div
-            style={{ y: leftCardY }}
+            style={isMobile ? undefined : { y: leftCardY }}
             className="md:col-span-8 relative aspect-[16/10] rounded-[6px] overflow-hidden bg-[#E8EAEE] border border-white/[0.12] will-change-transform"
           >
             {/* Soft Studio Lighting Backdrop */}
@@ -85,7 +94,7 @@ export default function EditorialStatementSection() {
 
           {/* Right Staggered 2x2 Creative Mosaic Card */}
           <motion.div
-            style={{ y: rightCardY }}
+            style={isMobile ? undefined : { y: rightCardY }}
             className="md:col-span-4 md:mt-20 lg:mt-28 flex flex-col will-change-transform"
           >
             <div className="grid grid-cols-2 gap-1.5 rounded-[6px] overflow-hidden bg-[#141414] p-1.5 border border-white/[0.12]">

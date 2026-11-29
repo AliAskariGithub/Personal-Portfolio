@@ -96,13 +96,17 @@ const AnimatedContent = ({
     if (typeof scroller === 'string') scroller = document.querySelector(scroller);
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const isMobile = window.innerWidth < 768;
 
     const ctx = gsap.context(() => {
       const targets: Element[] = stagger > 0 && el.children.length ? Array.from(el.children) : [el];
       const horizontal = direction === 'horizontal';
       const axis = horizontal ? 'x' : 'y';
       const sign = reverse ? -1 : 1;
-      const mask = WIPES[wipe];
+      const effectiveDistance = isMobile ? Math.min(distance, 24) : distance;
+      const effectiveBlur = isMobile ? 0 : blur;
+      const effectiveTilt = isMobile ? 0 : tilt;
+      const mask = isMobile ? undefined : WIPES[wipe];
 
       gsap.set(el, { visibility: 'visible' });
 
@@ -112,7 +116,7 @@ const AnimatedContent = ({
       }
 
       const from: gsap.TweenVars = {
-        [axis]: distance * sign,
+        [axis]: effectiveDistance * sign,
         scale,
         opacity: animateOpacity ? initialOpacity : 1,
       };
@@ -120,21 +124,21 @@ const AnimatedContent = ({
         [axis]: 0,
         scale: 1,
         opacity: 1,
-        duration,
+        duration: isMobile ? Math.min(duration, 0.55) : duration,
         ease,
       };
 
-      if (blur > 0) {
-        from.filter = `blur(${blur}px)`;
+      if (effectiveBlur > 0) {
+        from.filter = `blur(${effectiveBlur}px)`;
         to.filter = 'blur(0px)';
       }
       if (rotate) {
         from.rotation = rotate * sign;
         to.rotation = 0;
       }
-      if (tilt) {
+      if (effectiveTilt) {
         const tiltAxis = horizontal ? 'rotationY' : 'rotationX';
-        from[tiltAxis] = horizontal ? -tilt * sign : tilt * sign;
+        from[tiltAxis] = horizontal ? -effectiveTilt * sign : effectiveTilt * sign;
         to[tiltAxis] = 0;
         from.transformPerspective = 900;
         to.transformPerspective = 900;
@@ -144,7 +148,7 @@ const AnimatedContent = ({
         from['--ac-wipe'] = 0;
         to['--ac-wipe'] = 1;
       }
-      if (stagger > 0) to.stagger = { each: stagger, from: staggerFrom };
+      if (stagger > 0) to.stagger = { each: isMobile ? Math.min(stagger, 0.04) : stagger, from: staggerFrom };
 
       const settle = () => {
         if (scrub) return;
