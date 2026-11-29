@@ -1,21 +1,25 @@
 import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import { faqs } from '@/data/faq';
+import { buildWebPageSchema } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
   title: 'Ali Askari — Agentic AI Developer & Full-Stack Engineer',
-  description: '18-year-old Agentic AI Developer and Full-Stack Engineer from Karachi building intelligent software, autonomous AI systems, and creative digital brands.',
+  description:
+    'Agentic AI Developer, Forward Deployed Engineer (FDE), and Full-Stack Builder from Karachi crafting autonomous AI workers, Next.js platforms, and brand systems.',
   keywords: [
     'Ali Askari',
     'aliaskaridev',
     'Agentic AI Developer',
+    'Forward Deployed Engineer',
     'Full-Stack Engineer',
     'Next.js 15 Developer',
     'FastAPI Python Developer',
     'Karachi AI Developer',
-    'AI Employee Automation',
+    'AI Worker Automation',
+    'Digital FTE',
+    'Model Context Protocol MCP',
     'RAG Pipelines',
-    'LangChain',
     'Brand Designer Karachi',
   ],
   alternates: {
@@ -72,6 +76,13 @@ export default function HomePage() {
     },
   };
 
+  const webPageSchema = buildWebPageSchema({
+    name: 'Ali Askari — Agentic AI Developer & Full-Stack Engineer',
+    description:
+      'Agentic AI Developer, Forward Deployed Engineer, and Full-Stack Builder from Karachi crafting autonomous AI workers, Next.js platforms, and brand systems.',
+    url: '/',
+  });
+
   return (
     <>
       <script
@@ -81,6 +92,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
       <HomeClient />
     </>

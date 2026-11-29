@@ -1,28 +1,49 @@
 import type { Metadata } from 'next';
 import BlogClient from './BlogClient';
 import { blogPosts } from '@/data/blog';
+import { buildBreadcrumbSchema, toIsoDate } from '@/lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'Blog & Technical Articles',
+  title: 'Engineering Notes & Technical Articles',
   description:
-    'Read articles and insights by Ali Askari on generative AI architectures, full-stack Next.js patterns, modern web engineering, and UX design.',
+    'Read 10 engineering notes by Ali Askari covering Agentic AI loops, AI Workers, Forward Deployed Engineering (FDE), Graphic Design Trends 2026, and Generative AI workflows.',
+  keywords: [
+    'Ali Askari Blog',
+    'Engineering Notes',
+    'AI Agent Era',
+    'AI Worker Era',
+    'Forward Deployed Engineering FDE',
+    'Graphic Design Trends 2026',
+    'Growing as a Designer with AI',
+    'Next.js Full-Stack Development',
+  ],
   alternates: {
     canonical: 'https://aliaskari.xyz/blog',
   },
   openGraph: {
-    title: 'Blog & Technical Articles | Ali Askari',
+    title: 'Engineering Notes & Technical Articles | Ali Askari',
     description:
-      'Technical writing and design thought pieces on AI engineering, Next.js, and modern application development.',
+      '10 articles on Agentic AI, AI Workers, Forward Deployed Engineering, Graphic Design Trends 2026, and modern web architecture.',
     url: 'https://aliaskari.xyz/blog',
-    siteName: 'Ali Askari Portfolio',
+    siteName: 'Ali Askari',
     type: 'website',
+    images: [
+      {
+        url: '/hero/hero-front.jpg',
+        width: 1280,
+        height: 720,
+        alt: 'Ali Askari Engineering Notes & Blog',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Blog & Technical Articles | Ali Askari',
+    title: 'Engineering Notes & Technical Articles | Ali Askari',
     description:
-      'Technical articles on AI, full-stack systems, and web performance by Ali Askari.',
+      'Technical articles on Agentic AI, FDE, Graphic Design Trends 2026, and full-stack engineering by Ali Askari.',
     creator: '@aliaskaridev',
+    site: '@aliaskaridev',
+    images: ['/hero/hero-front.jpg'],
   },
 };
 
@@ -30,9 +51,9 @@ export default function BlogPage() {
   const blogListSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'Ali Askari Technical Blog',
+    name: 'Ali Askari Engineering Notes',
     description:
-      'Insights on building intelligent systems, full-stack development, and modern web architectures.',
+      'Insights on Agentic AI, AI Workers, Forward Deployed Engineering, Graphic Design Trends, and full-stack development.',
     url: 'https://aliaskari.xyz/blog',
     author: {
       '@type': 'Person',
@@ -44,7 +65,8 @@ export default function BlogPage() {
       headline: post.title,
       description: post.summary,
       url: `https://aliaskari.xyz/blog/${post.slug}`,
-      datePublished: post.date,
+      datePublished: toIsoDate(post.date),
+      dateModified: toIsoDate(post.date),
       author: {
         '@type': 'Person',
         name: 'Ali Askari',
@@ -52,11 +74,20 @@ export default function BlogPage() {
     })),
   };
 
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Engineering Notes', url: '/blog' },
+  ]);
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogListSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <BlogClient />
     </>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { blogPosts } from '@/data/blog';
 import BlogPostClient from './BlogPostClient';
+import { buildBreadcrumbSchema, toIsoDate } from '@/lib/seo/schema';
 
 interface BlogPostPageProps {
   params: {
@@ -49,8 +50,9 @@ export async function generateMetadata({
       description: post.summary,
       url: canonicalUrl,
       type: 'article',
-      publishedTime: post.date,
+      publishedTime: toIsoDate(post.date),
       authors: ['Ali Askari'],
+      tags: post.tags,
       images: [
         {
           url: imageUrl,
@@ -63,6 +65,7 @@ export async function generateMetadata({
       title: `${post.title} | Ali Askari`,
       description: post.summary,
       creator: '@aliaskaridev',
+      site: '@aliaskaridev',
       images: [imageUrl],
     },
   };
@@ -75,6 +78,9 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  const isoDate = toIsoDate(post.date);
+  const wordCount = (post.body || post.summary).trim().split(/\s+/).length;
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -84,11 +90,15 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
     image: post.image.startsWith('http')
       ? post.image
       : `https://aliaskari.xyz${post.image}`,
-    datePublished: post.date,
-    dateModified: post.date,
+    datePublished: isoDate,
+    dateModified: isoDate,
+    wordCount,
+    inLanguage: 'en-US',
+    articleSection: post.tags?.[0] || 'Engineering',
     author: {
       '@type': 'Person',
       name: 'Ali Askari',
+      jobTitle: 'Agentic AI Developer & Full-Stack Engineer',
       url: 'https://aliaskari.xyz',
       sameAs: [
         'https://x.com/aliaskaridev',
@@ -108,13 +118,27 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
       '@type': 'WebPage',
       '@id': `https://aliaskari.xyz/blog/${post.slug}`,
     },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', 'article h2', 'article h3', 'article p'],
+    },
   };
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', url: '/' },
+    { name: 'Engineering Notes', url: '/blog' },
+    { name: post.title, url: `/blog/${post.slug}` },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <BlogPostClient post={post} />
     </>

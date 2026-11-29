@@ -11,10 +11,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: [
           'Googlebot',
+          'Google-Extended',
           'Bingbot',
           'PerplexityBot',
           'ChatGPT-User',
           'GPTBot',
+          'OAI-SearchBot',
           'ClaudeBot',
           'anthropic-ai',
           'Applebot',

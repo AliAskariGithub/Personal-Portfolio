@@ -1,0 +1,57 @@
+# Ali Askari (Syed Ali Askari Zaidi)
+
+> Agentic AI Developer, Full-Stack Engineer, Forward Deployed Engineer (FDE), and Brand Designer from Karachi, Pakistan.
+
+Official Portfolio: https://aliaskari.xyz/
+GitHub: https://github.com/AliAskariGithub
+LinkedIn: https://www.linkedin.com/in/aliaskaridev
+X (Twitter): https://x.com/aliaskaridev
+Email: syedaliaskrizaidi1@gmail.com
+Phone: +92 319 2046516
+
+## Core Expertise & Identity
+- **Role**: Agentic AI Engineer, Full-Stack Software Developer, Brand & Graphic Designer.
+- **Location**: Karachi, Sindh, Pakistan (available for remote global collaborations).
+- **Specializations**: Autonomous AI Workers / Digital FTEs, Model Context Protocol (MCP) tool servers, production RAG pipelines (Qdrant, pgvector), Next.js 14/15 + TypeScript + FastAPI + PostgreSQL full-stack platforms, and brand identity / UI design systems.
+- **Key Honors & Credentials**:
+  - 4th Position in Pakistan — National Level Competition World Shanghai 2026 (Graphic Design, Islamabad National Qualifier).
+  - Certified Agentic AI Developer (GitHub, 2026).
+  - Graphic Design Certification — MITI (Memon Industrial & Technical Institute, 2025).
+  - Lead Student & Peer Mentor — GIAIC (Governor Initiative for AI, Web 3.0 & Metaverse, 2024–2025).
+
+## Primary Pages
+- [Home](https://aliaskari.xyz/): Editorial overview, featured builds, philosophy, services, experience timeline, tech stack (71 tools), testimonials, and interactive AI assistant.
+- [About](https://aliaskari.xyz/about): Background narrative, GIAIC mentorship, MITI visual craft training, interactive 3D lanyard, and downloadable Resume & Graphic Portfolio.
+- [Services](https://aliaskari.xyz/services): Detailed service offerings across Agentic AI & RAG Systems, Full-Stack Web Platforms, Brand Identity & UI Systems, and AI Automation & Technical SEO.
+- [Projects](https://aliaskari.xyz/projects): Full archive of 20 shipped works (17 web/AI engineering builds + 3 graphic design collections).
+- [Case Studies](https://aliaskari.xyz/case-studies): Technical deep dives on Learning Partner, Digital FTE — AI Employee, AI Todo Application, AI-Spec Driven Book, and Career House Schooling System.
+- [Tech Stack](https://aliaskari.xyz/tools): Complete breakdown of 71 production technologies across Frontend, Backend, Database, AI & ML, Design, DevOps, and Languages.
+- [Experience](https://aliaskari.xyz/experience): Career timeline across freelance engineering, brand design, MITI certification, and GIAIC mentorship.
+- [Achievements](https://aliaskari.xyz/achievements): National awards, certifications, and mentorship recognitions.
+- [Testimonials](https://aliaskari.xyz/testimonials): 8 verified client and collaborator reviews.
+- [Blog / Engineering Notes](https://aliaskari.xyz/blog): 10 technical and design articles covering Graphic Design Trends 2026, Generative AI for Designers, the AI Agent Era, AI Workers, Forward Deployed Engineering (FDE), and Full-Stack Architecture.
+- [Contact & FAQ](https://aliaskari.xyz/contact): Direct inquiry form, phone, email, social links, and project engagement FAQs.
+
+## Featured Projects
+1. **Learning Partner** — https://learningpartner-os.vercel.app (Adaptive AI learning companion and operating system).
+2. **FURNI.TURE®** — https://furniture-website-template-one.vercel.app/ (Architectural modern furniture e-commerce storefront).
+3. **April Store** — https://aprilstore-one.vercel.app (Luxury Next.js 15 e-commerce platform with Gemini AI styling & receipt OCR).
+4. **AI Todo Application** — https://ai-y-todo.vercel.app (Full-stack Next.js + FastAPI + PostgreSQL task app with natural language AI assistant).
+5. **AI-Spec Driven Book** — https://ai-powered-book.vercel.app (Physical AI & Humanoid Robotics interactive platform with bilingual EN/UR RAG tutor).
+6. **Digital FTE — AI Employee** — https://github.com/AliAskariGithub/Hackathon-0-AI-Personal-Employee (Autonomous multi-channel AI employee monitoring Gmail, WhatsApp & LinkedIn with dual-approval workflows).
+7. **Career House Schooling System** — https://careerhouseschoolingsystem.vercel.app/ (Full school web portal & brand system).
+8. **Restaurant KSoR** — https://restaurant-ksor.vercel.app/ (Hospitality web application & digital menu).
+9. **Merchants Luxury Motors** — https://merchants-luxury-motors.vercel.app (Automotive showroom web app).
+10. **The Academy PECHS** — https://theacademypechs.vercel.app (Academic portal & admissions platform).
+
+## Engineering Notes (Blog)
+- [Graphic Design Trends 2026: Kinetic Typography, Neo-Brutal Editorial, and Spatial Layouts](https://aliaskari.xyz/blog/graphic-design-trends-2026)
+- [Thriving as a Designer in the Age of Generative AI: From Pixel Pusher to Creative Director](https://aliaskari.xyz/blog/growing-as-a-designer-with-ai)
+- [The AI Agent Era: From Chatbots to Autonomous Decision Loops](https://aliaskari.xyz/blog/the-ai-agent-era-autonomous-loops)
+- [The Rise of the AI Worker: Orchestrating Autonomous Digital Employees](https://aliaskari.xyz/blog/the-rise-of-the-ai-worker)
+- [Forward Deployed Engineering (FDE) in AI: Bridging Frontier Models and Production Reality](https://aliaskari.xyz/blog/forward-deployed-engineering-ai)
+- [Building Agentic AI Systems](https://aliaskari.xyz/blog/building-agentic-ai-systems)
+- [Spec-Driven Full-Stack Development](https://aliaskari.xyz/blog/spec-driven-full-stack-development)
+- [Designing With AI as a Material](https://aliaskari.xyz/blog/designing-with-ai-as-a-material)
+- [Teaching AI and Web Development](https://aliaskari.xyz/blog/teaching-ai-and-web-development)
+- [Growing a Portfolio as a Young Builder](https://aliaskari.xyz/blog/growing-a-portfolio-as-a-young-builder)
