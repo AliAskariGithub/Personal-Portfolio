@@ -5,12 +5,21 @@ import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight } from 'react-feather';
 import TechText from '@/components/motion/TechText';
 
+const TOTAL_FRAMES = 118;
+
+function getFrameSrc(index: number): string {
+  const frameNum = String(Math.min(TOTAL_FRAMES, Math.max(1, index + 1))).padStart(3, '0');
+  return `/hero/hero-bg/ezgif-frame-${frameNum}.jpg`;
+}
+
 export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const targetTimeRef = useRef<number>(0);
-  const currentTimeRef = useRef<number>(0);
-  const durationRef = useRef<number>(5.0);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const framesRef = useRef<(HTMLImageElement | null)[]>(Array(TOTAL_FRAMES).fill(null));
+  const targetFrameRef = useRef<number>(0);
+  const currentFrameRef = useRef<number>(0);
+  const lastDrawnFrameRef = useRef<number>(-1);
+  const [firstFrameReady, setFirstFrameReady] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [techTextActive, setTechTextActive] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -55,35 +64,131 @@ export default function HeroSection() {
   const stageOpacity = useTransform(smoothProgress, [0.58, 1], [1, 0.32]);
   const scrimOpacity = useTransform(smoothProgress, [0.56, 0.98], [0, 0.65]);
 
-  // On-demand rAF interpolation loop scrubbing single all-intra MP4 video cleanly without burning idle CPU/GPU
+  // Smooth scroll-scrubbed 118-frame canvas sequence with progressive preloading & on-demand rAF
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) return;
 
-    const handleMetadata = () => {
-      if (video.duration && Number.isFinite(video.duration)) {
-        durationRef.current = video.duration;
+    let alive = true;
+    let rafId = 0;
+    let inView = true;
+
+    const findNearestLoaded = (targetIdx: number): HTMLImageElement | null => {
+      const frames = framesRef.current;
+      if (frames[targetIdx]?.complete && frames[targetIdx]!.naturalWidth > 0) {
+        return frames[targetIdx];
       }
-      try {
-        video.currentTime = 0.01;
-      } catch {
-        // ignore
+      for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+        const right = targetIdx + offset;
+        if (right < TOTAL_FRAMES && frames[right]?.complete && frames[right]!.naturalWidth > 0) {
+          return frames[right];
+        }
+        const left = targetIdx - offset;
+        if (left >= 0 && frames[left]?.complete && frames[left]!.naturalWidth > 0) {
+          return frames[left];
+        }
+      }
+      return null;
+    };
+
+    const drawFrame = (frameIndex: number) => {
+      const img = findNearestLoaded(frameIndex);
+      if (!img || !canvas.width || !canvas.height) return;
+
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+      if (!iw || !ih) return;
+
+      const scale = Math.max(cw / iw, ch / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const focalX = window.innerWidth < 768 ? 0.64 : 0.5;
+      const focalY = window.innerWidth < 768 ? 0.2 : 0.5;
+      const dx = (cw - dw) * focalX;
+      const dy = (ch - dh) * focalY;
+
+      ctx.drawImage(img, dx, dy, dw, dh);
+      lastDrawnFrameRef.current = frameIndex;
+    };
+
+    const syncCanvasSize = () => {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      const maxDpr = window.innerWidth < 768 ? 1.25 : 1.75;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      const nextW = Math.max(1, Math.round(rect.width * dpr));
+      const nextH = Math.max(1, Math.round(rect.height * dpr));
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW;
+        canvas.height = nextH;
+      }
+      drawFrame(Math.round(currentFrameRef.current));
+    };
+
+    const loadSingleFrame = (idx: number): Promise<void> =>
+      new Promise((resolve) => {
+        if (!alive) {
+          resolve();
+          return;
+        }
+        const existing = framesRef.current[idx];
+        if (existing) {
+          resolve();
+          return;
+        }
+        const img = new window.Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          framesRef.current[idx] = img;
+          if (!alive) {
+            resolve();
+            return;
+          }
+          if (idx === 0) {
+            setFirstFrameReady(true);
+            syncCanvasSize();
+          } else if (Math.abs(Math.round(currentFrameRef.current) - idx) <= 1) {
+            drawFrame(Math.round(currentFrameRef.current));
+          }
+          resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = getFrameSrc(idx);
+      });
+
+    // Load frame 0 immediately, then keyframe stride (every 4th), then remaining frames in light batches
+    const preloadSequence = async () => {
+      await loadSingleFrame(0);
+      if (!alive) return;
+
+      const order: number[] = [];
+      for (let i = 4; i < TOTAL_FRAMES; i += 4) order.push(i);
+      for (let i = 1; i < TOTAL_FRAMES; i++) {
+        if (i % 4 !== 0) order.push(i);
+      }
+
+      const batchSize = window.innerWidth < 768 ? 4 : 8;
+      for (let i = 0; i < order.length; i += batchSize) {
+        if (!alive) return;
+        await Promise.all(order.slice(i, i + batchSize).map(loadSingleFrame));
       }
     };
 
-    if (video.readyState >= 1) {
-      handleMetadata();
-    } else {
-      video.addEventListener('loadedmetadata', handleMetadata);
+    const resizeObserver = new ResizeObserver(syncCanvasSize);
+    if (canvas.parentElement) {
+      resizeObserver.observe(canvas.parentElement);
     }
-
-    let rafId = 0;
-    let lastSeekTs = 0;
-    let inView = true;
+    syncCanvasSize();
+    preloadSequence();
 
     const intersection = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      if (inView && !rafId && Math.abs(targetTimeRef.current - currentTimeRef.current) > 0.002) {
+      if (inView && !rafId && Math.abs(targetFrameRef.current - currentFrameRef.current) > 0.01) {
         rafId = requestAnimationFrame(renderTick);
       }
     });
@@ -91,20 +196,24 @@ export default function HeroSection() {
       intersection.observe(containerRef.current);
     }
 
-    const renderTick = (now: number) => {
+    const renderTick = () => {
       rafId = 0;
-      if (!inView) return;
-      const vid = videoRef.current;
-      const diff = targetTimeRef.current - currentTimeRef.current;
-      if (Math.abs(diff) <= 0.002) return;
+      if (!alive || !inView) return;
 
-      if (vid && vid.readyState >= 2) {
-        const minSeekInterval = window.innerWidth < 768 ? 32 : 0;
-        if (now - lastSeekTs >= minSeekInterval && !vid.seeking) {
-          currentTimeRef.current += diff * (window.innerWidth < 768 ? 0.24 : 0.16);
-          vid.currentTime = currentTimeRef.current;
-          lastSeekTs = now;
+      const diff = targetFrameRef.current - currentFrameRef.current;
+      if (Math.abs(diff) <= 0.015) {
+        currentFrameRef.current = targetFrameRef.current;
+        const snapped = Math.round(currentFrameRef.current);
+        if (lastDrawnFrameRef.current !== snapped) {
+          drawFrame(snapped);
         }
+        return;
+      }
+
+      currentFrameRef.current += diff * 0.22;
+      const nextIdx = Math.round(currentFrameRef.current);
+      if (lastDrawnFrameRef.current !== nextIdx) {
+        drawFrame(nextIdx);
       }
       rafId = requestAnimationFrame(renderTick);
     };
@@ -114,18 +223,18 @@ export default function HeroSection() {
         setHasScrolled(true);
       }
       const norm = Math.min(1, Math.max(0, latest / 0.72));
-      const maxT = Math.max(0.1, durationRef.current - 0.04);
-      targetTimeRef.current = Math.min(maxT, Math.max(0.01, norm * maxT));
-      if (inView && !rafId && Math.abs(targetTimeRef.current - currentTimeRef.current) > 0.002) {
+      targetFrameRef.current = norm * (TOTAL_FRAMES - 1);
+      if (inView && !rafId) {
         rafId = requestAnimationFrame(renderTick);
       }
     });
 
     return () => {
+      alive = false;
       if (rafId) cancelAnimationFrame(rafId);
+      resizeObserver.disconnect();
       intersection.disconnect();
       unsubscribeScroll();
-      video.removeEventListener('loadedmetadata', handleMetadata);
     };
   }, [scrollYProgress]);
 
@@ -150,22 +259,26 @@ export default function HeroSection() {
           style={{ scale: stageScale, y: stageY, opacity: stageOpacity }}
           className="relative w-full h-full will-change-transform origin-center"
         >
-        {/* Scroll-Scrubbed Single All-Intra MP4 Video */}
+        {/* Scroll-Scrubbed 118-Frame Image Sequence Canvas */}
         <motion.div
           className="absolute inset-0 w-full h-full"
           initial={{ opacity: 0, scale: 1.03 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
         >
-          <video
-            ref={videoRef}
-            src="/hero/hero-bg.mp4"
-            poster="/hero/hero-front.jpg"
-            muted
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover object-[64%_20%] md:object-center pointer-events-none select-none"
-            aria-label="Scroll-driven video of Ali Askari smoothly turning around in dark studio lighting"
+          {/* Instant first-frame poster backdrop while frame-001 decodes */}
+          {!firstFrameReady && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src="/hero/hero-bg/ezgif-frame-001.jpg"
+              alt="Ali Askari in dark studio lighting"
+              className="absolute inset-0 w-full h-full object-cover object-[64%_20%] md:object-center pointer-events-none select-none"
+            />
+          )}
+          <canvas
+            ref={canvasRef}
+            aria-label="Scroll-driven animation of Ali Askari smoothly turning around in dark studio lighting"
+            className="w-full h-full block pointer-events-none select-none"
           />
         </motion.div>
 

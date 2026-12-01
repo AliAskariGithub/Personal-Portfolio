@@ -178,9 +178,8 @@ export default function AboutClient() {
               <span>Download</span>
               <ChevronDown
                 size={13}
-                className={`transition-transform duration-300 ${
-                  isDownloadOpen ? 'rotate-180' : ''
-                }`}
+                className={`transition-transform duration-300 ${isDownloadOpen ? 'rotate-180' : ''
+                  }`}
               />
             </button>
 
@@ -241,7 +240,7 @@ export default function AboutClient() {
     >
       <div className="relative">
         {/* Full-Width Interactive 3D Lanyard attached directly to top edge of #page-surface (non-sticky) */}
-        <div className="pointer-events-none absolute -top-12 sm:-top-16 left-0 right-0 w-full z-20 h-[390px] sm:h-[480px] lg:h-[780px]">
+        <div className="pointer-events-none absolute -top-12 sm:-top-16 sm:-left-16 right-0 w-full z-20 h-[390px] sm:h-[480px] lg:h-[780px]">
           <div className="w-full h-full pointer-events-auto">
             <Lanyard
               frontImage="/About.jpeg"
@@ -252,8 +251,8 @@ export default function AboutClient() {
               anchor={isMobile ? 'center' : 0.19}
               strapColor="#ff451f"
               strapWidth={0.7}
-              strapLength={isMobile ? 0.14 : 0.17}
-              size={isMobile ? 0.4 : 0.43}
+              strapLength={isMobile ? 0.14 : 0.12}
+              size={isMobile ? 0.75 : 0.43}
               metal="graphite"
               breeze={isMobile ? 0 : 0.45}
               interactive
@@ -303,118 +302,118 @@ export default function AboutClient() {
               </div>
             </div>
 
-        {/* Right Scroll Narrative */}
-        <div className="lg:col-span-8 space-y-8">
-          <EditorialEyebrow primary="NARRATIVE" secondary="BACKGROUND" />
-          <ScrollParagraphReveal tokens={p1} variant="light" />
-          <EditorialDivider />
-          <ScrollParagraphReveal tokens={p2} variant="light" />
-          <EditorialDivider />
-          <ScrollParagraphReveal tokens={p3} variant="light" />
-          <EditorialDivider />
-          <ScrollParagraphReveal tokens={p4} variant="light" />
-        </div>
-      </section>
+            {/* Right Scroll Narrative */}
+            <div className="lg:col-span-8 space-y-8">
+              <EditorialEyebrow primary="NARRATIVE" secondary="BACKGROUND" />
+              <ScrollParagraphReveal tokens={p1} variant="light" />
+              <EditorialDivider />
+              <ScrollParagraphReveal tokens={p2} variant="light" />
+              <EditorialDivider />
+              <ScrollParagraphReveal tokens={p3} variant="light" />
+              <EditorialDivider />
+              <ScrollParagraphReveal tokens={p4} variant="light" />
+            </div>
+          </section>
 
-      {/* ─── Live CountUp Strip ─── */}
-      <section className="relative z-30 pointer-events-auto mt-20 sm:mt-28 pt-14 border-t border-black/[0.08]">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {metrics.map((m, idx) => (
-            <motion.div
-              key={m.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_OPTS}
-              transition={{ delay: idx * 0.07, duration: 0.6, ease: EDITORIAL_EASE }}
-            >
-              <div className="font-display font-medium text-[38px] sm:text-[48px] leading-[1.06] tracking-[-0.03em] text-[#0B0B0B] tabular-nums">
-                <CountUp
-                  from={0}
-                  to={m.target}
-                  suffix={m.suffix}
-                  mode="roll"
-                  easing="spring"
-                  duration={1.6}
-                  delay={idx * 0.08}
-                  trigger="view"
-                  replayOnHover
-                />
-              </div>
-              <div className="mt-2 font-label text-[11px] font-semibold uppercase tracking-[0.1em] text-[#FF492D]">
-                {m.label}
-              </div>
-              <p className="mt-1 font-sans text-[12.5px] text-[#777777] leading-[1.5]">
-                {m.detail}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* ─── 4-Pillar Capabilities Grid ─── */}
-      <section className="relative z-30 pointer-events-auto mt-20 sm:mt-28 pt-14 border-t border-black/[0.08]">
-        <div className="mb-12">
-          <EditorialEyebrow primary="CAPABILITIES" secondary="FOUR PILLARS" />
-          <MaskedLines
-            lines={['Where Code Meets', 'Creative Identity']}
-            className="font-display font-medium text-[clamp(30px,4vw,52px)] leading-[1.04] tracking-[-0.03em] text-[#0B0B0B]"
-          />
-        </div>
-
-        <AnimatedContent
-          distance={40}
-          blur={8}
-          duration={0.85}
-          stagger={0.08}
-          ease="power3.out"
-          threshold={0.12}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
-        >
-          {pillars.map((pillar, idx) => (
-            <PixelCard
-              key={pillar.title}
-              theme="light"
-              colors={['#ffbeaf', '#ff451f', '#ff2d00']}
-              glowColor="#f97316"
-              shape="square"
-              origin="pointer"
-              gap={8}
-              pixelSize={3.4}
-              speed={50}
-              revealDuration={800}
-              spotlight={0.5}
-              glow={0.5}
-              opacity={0.22}
-              fade={0.7}
-              trigger="hover"
-              radius={16}
-              clickPulse
-              intro
-              introDelay={idx * 90}
-              className="w-full h-full border border-black/[0.06] hover:border-[#FF492D]/35 transition-colors"
-            >
-              <div className="p-7 w-full h-full flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="font-label text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#FF492D]">
-                      {pillar.label}
-                    </span>
-                    <span className="w-9 h-9 rounded-full bg-white border border-black/[0.08] group-hover:border-[#FF492D]/40 flex items-center justify-center transition-colors">
-                      <pillar.icon size={15} className="text-[#0B0B0B] group-hover:text-[#FF492D] transition-colors" />
-                    </span>
+          {/* ─── Live CountUp Strip ─── */}
+          <section className="relative z-30 pointer-events-auto mt-20 sm:mt-28 pt-14 border-t border-black/[0.08]">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+              {metrics.map((m, idx) => (
+                <motion.div
+                  key={m.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_OPTS}
+                  transition={{ delay: idx * 0.07, duration: 0.6, ease: EDITORIAL_EASE }}
+                >
+                  <div className="font-display font-medium text-[38px] sm:text-[48px] leading-[1.06] tracking-[-0.03em] text-[#0B0B0B] tabular-nums">
+                    <CountUp
+                      from={0}
+                      to={m.target}
+                      suffix={m.suffix}
+                      mode="roll"
+                      easing="spring"
+                      duration={1.6}
+                      delay={idx * 0.08}
+                      trigger="view"
+                      replayOnHover
+                    />
                   </div>
-                  <h3 className="font-display text-[22px] font-semibold text-[#0B0B0B] group-hover:text-[#FF492D] tracking-[-0.02em] transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2.5 font-sans text-[14px] text-[#555555] leading-[1.6]">
-                    {pillar.copy}
+                  <div className="mt-2 font-label text-[11px] font-semibold uppercase tracking-[0.1em] text-[#FF492D]">
+                    {m.label}
+                  </div>
+                  <p className="mt-1 font-sans text-[12.5px] text-[#777777] leading-[1.5]">
+                    {m.detail}
                   </p>
-                </div>
-              </div>
-            </PixelCard>
-          ))}
-        </AnimatedContent>
-      </section>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+
+          {/* ─── 4-Pillar Capabilities Grid ─── */}
+          <section className="relative z-30 pointer-events-auto mt-20 sm:mt-28 pt-14 border-t border-black/[0.08]">
+            <div className="mb-12">
+              <EditorialEyebrow primary="CAPABILITIES" secondary="FOUR PILLARS" />
+              <MaskedLines
+                lines={['Where Code Meets', 'Creative Identity']}
+                className="font-display font-medium text-[clamp(30px,4vw,52px)] leading-[1.04] tracking-[-0.03em] text-[#0B0B0B]"
+              />
+            </div>
+
+            <AnimatedContent
+              distance={40}
+              blur={8}
+              duration={0.85}
+              stagger={0.08}
+              ease="power3.out"
+              threshold={0.12}
+              className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            >
+              {pillars.map((pillar, idx) => (
+                <PixelCard
+                  key={pillar.title}
+                  theme="light"
+                  colors={['#ffbeaf', '#ff451f', '#ff2d00']}
+                  glowColor="#f97316"
+                  shape="square"
+                  origin="pointer"
+                  gap={8}
+                  pixelSize={3.4}
+                  speed={50}
+                  revealDuration={800}
+                  spotlight={0.5}
+                  glow={0.5}
+                  opacity={0.22}
+                  fade={0.7}
+                  trigger="hover"
+                  radius={16}
+                  clickPulse
+                  intro
+                  introDelay={idx * 90}
+                  className="w-full h-full border border-black/[0.06] hover:border-[#FF492D]/35 transition-colors"
+                >
+                  <div className="p-7 w-full h-full flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between mb-5">
+                        <span className="font-label text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#FF492D]">
+                          {pillar.label}
+                        </span>
+                        <span className="w-9 h-9 rounded-full bg-white border border-black/[0.08] group-hover:border-[#FF492D]/40 flex items-center justify-center transition-colors">
+                          <pillar.icon size={15} className="text-[#0B0B0B] group-hover:text-[#FF492D] transition-colors" />
+                        </span>
+                      </div>
+                      <h3 className="font-display text-[22px] font-semibold text-[#0B0B0B] group-hover:text-[#FF492D] tracking-[-0.02em] transition-colors">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-2.5 font-sans text-[14px] text-[#555555] leading-[1.6]">
+                        {pillar.copy}
+                      </p>
+                    </div>
+                  </div>
+                </PixelCard>
+              ))}
+            </AnimatedContent>
+          </section>
         </div>
       </div>
     </EditorialPageShell>
