@@ -100,7 +100,7 @@ export default function RootLayout({
     alternateName: ["Syed Ali Askari Zaidi", "aliaskaridev"],
     url: "https://aliaskari.xyz/",
     image: "https://aliaskari.xyz/profile.jpg",
-    email: "mailto:syedaliaskrizaidi1@gmail.com",
+    email: "mailto:syedaliaskarizaidi1@gmail.com",
     telephone: "+92-319-2046516",
     jobTitle: "Agentic AI Developer & Full-Stack Engineer",
     description:

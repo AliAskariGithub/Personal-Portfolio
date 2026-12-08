@@ -47,7 +47,7 @@ export async function POST(request: Request) {
     console.error('Chat API general error:', error);
     return NextResponse.json(
       {
-        reply: "Hey! I encountered a small glitch. Ali Askari is an Agentic AI Developer & Full-Stack Engineer based in Karachi. Reach him at syedaliaskrizaidi1@gmail.com! 📬",
+        reply: "Hey! I encountered a small glitch. Ali Askari is an Agentic AI Developer & Full-Stack Engineer based in Karachi. Reach him at syedaliaskarizaidi1@gmail.com! 📬",
         actions: ['SHOW_CONTACT_FORM'],
       },
       { status: 200 }

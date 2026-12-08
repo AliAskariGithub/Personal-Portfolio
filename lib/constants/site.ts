@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   fullName: 'Syed Ali Askari Zaidi',
   domain: 'aliaskari.xyz',
   url: 'https://aliaskari.xyz',
-  email: 'syedaliaskrizaidi1@gmail.com',
+  email: 'syedaliaskarizaidi1@gmail.com',
   location: 'Karachi, Pakistan',
   ogImage: '/hero/hero-front.jpg',
   tagline: 'Agentic AI Developer & Full-Stack Engineer',

@@ -121,4 +121,4 @@ Built to rank across traditional search engines (Google, Bing) and be accurately
 - **LinkedIn**: [/in/aliaskaridev](https://www.linkedin.com/in/aliaskaridev)
 - **X (Twitter)**: [@aliaskaridev](https://x.com/aliaskaridev)
 - **Instagram**: [@aliaskaridev](https://www.instagram.com/aliaskaridev)
-- **Email**: [syedaliaskrizaidi1@gmail.com](mailto:syedaliaskrizaidi1@gmail.com)
+- **Email**: [syedaliaskarizaidi1@gmail.com](mailto:syedaliaskarizaidi1@gmail.com)

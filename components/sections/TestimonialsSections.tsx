@@ -362,7 +362,7 @@ export default function EditorialTestimonialsFaqContact() {
 
               <div className="mt-8 space-y-3 text-[13px] text-[#0B0B0B]">
                 <motion.a
-                  href="mailto:syedaliaskrizaidi1@gmail.com"
+                  href="mailto:syedaliaskarizaidi1@gmail.com"
                   initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={VIEWPORT_OPTS}
@@ -375,7 +375,7 @@ export default function EditorialTestimonialsFaqContact() {
                   >
                     <Mail size={14} className="text-[#FF492D]" />
                   </EditorialIconPop>
-                  <span className="font-medium break-all">syedaliaskrizaidi1@gmail.com</span>
+                  <span className="font-medium break-all">syedaliaskarizaidi1@gmail.com</span>
                 </motion.a>
 
                 <motion.div

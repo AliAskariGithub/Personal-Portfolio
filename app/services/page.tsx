@@ -53,7 +53,7 @@ export default function ServicesPage() {
     name: 'Ali Askari — AI Engineering & Design Studio',
     url: 'https://aliaskari.xyz/services',
     image: 'https://aliaskari.xyz/hero/hero-front.jpg',
-    email: 'mailto:syedaliaskrizaidi1@gmail.com',
+    email: 'mailto:syedaliaskarizaidi1@gmail.com',
     telephone: '+92-319-2046516',
     areaServed: 'Worldwide',
     provider: {

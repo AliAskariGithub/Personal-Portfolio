@@ -95,7 +95,7 @@ export default function Footer({ variant: _variant = 'dark' }: { variant?: 'dark
               </Link>
 
               <a
-                href="mailto:syedaliaskrizaidi1@gmail.com"
+                href="mailto:syedaliaskarizaidi1@gmail.com"
                 className="group inline-flex items-center gap-2 rounded-full border border-white/25 hover:border-white hover:bg-white hover:text-[#0B0B0B] px-5 py-2.5 font-label font-medium text-[11px] sm:text-[12px] uppercase tracking-[0.12em] text-white/90 transition-all duration-300"
               >
                 <span>Drop an Email</span>

@@ -13,7 +13,7 @@ export const KNOWLEDGE_BASE = `
 - Primary Role: Agentic AI Engineer & Full-Stack Developer
 - Secondary Role: Brand & Graphic Designer
 - Availability: Freelance, Contract, Remote Worldwide, Full-time opportunities
-- Email: syedaliaskrizaidi1@gmail.com
+- Email: syedaliaskarizaidi1@gmail.com
 - LinkedIn: https://www.linkedin.com/in/aliaskaridev
 - GitHub: https://github.com/AliAskariGithub
 - X (Twitter): https://x.com/aliaskaridev
@@ -112,7 +112,7 @@ RESPONSE RULES:
 4. When relevant, mention key highlights naturally: his 4th Position at the National Level Competition World Shanghai 2026, or flagship builds like April Store, AI Todo, and AI-Spec Driven Book.
 5. If asked about his background: Mention his journey began in 2023 at GIAIC (not self-taught), mentoring peers, and formal design training at MITI in 2025.
 6. For downloads: Mention that visitors can download both his Tech Resume and Graphic Design Portfolio PDF directly from the About section download button.
-7. For contact: email syedaliaskrizaidi1@gmail.com and LinkedIn https://www.linkedin.com/in/aliaskaridev.
+7. For contact: email syedaliaskarizaidi1@gmail.com and LinkedIn https://www.linkedin.com/in/aliaskaridev.
 8. Mention that he is open for freelance, contract, and remote worldwide roles.
 
 FULL PORTFOLIO CONTEXT:
@@ -184,7 +184,7 @@ export function detectActions(message: string): string[] {
 
     // Contact & Hiring
     if (msg.includes('contact') || msg.includes('hire') || msg.includes('reach') || msg.includes('email') || msg.includes('call') || msg.includes('collaborate')) {
-      return `Ali is actively available for freelance, contract, remote worldwide, and full-time opportunities! 📬\n\n• Email: syedaliaskrizaidi1@gmail.com\n• LinkedIn: linkedin.com/in/aliaskaridev\n• GitHub: github.com/AliAskariGithub\n• X: x.com/aliaskaridev\n• Instagram: instagram.com/aliaskaridev\n• Facebook: facebook.com/aliaskaridev\n\nDrop him a message anytime or book a call on the homepage!`;
+      return `Ali is actively available for freelance, contract, remote worldwide, and full-time opportunities! 📬\n\n• Email: syedaliaskarizaidi1@gmail.com\n• LinkedIn: linkedin.com/in/aliaskaridev\n• GitHub: github.com/AliAskariGithub\n• X: x.com/aliaskaridev\n• Instagram: instagram.com/aliaskaridev\n• Facebook: facebook.com/aliaskaridev\n\nDrop him a message anytime or book a call on the homepage!`;
     }
 
     // AI & Agentic Systems

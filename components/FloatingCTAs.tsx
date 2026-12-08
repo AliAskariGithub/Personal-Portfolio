@@ -886,7 +886,7 @@ export default function FloatingCTAs() {
           ...prev,
           {
             role: 'bot',
-            text: 'Connection issue right now. Please try again or reach Ali directly at syedaliaskrizaidi1@gmail.com.',
+            text: 'Connection issue right now. Please try again or reach Ali directly at syedaliaskarizaidi1@gmail.com.',
             actions: ['SHOW_CONTACT_FORM'],
             timestamp: new Date(),
           },

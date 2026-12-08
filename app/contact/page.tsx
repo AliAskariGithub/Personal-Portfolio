@@ -67,12 +67,12 @@ export default function ContactPage() {
     mainEntity: {
       '@type': 'Person',
       name: 'Ali Askari',
-      email: 'mailto:syedaliaskrizaidi1@gmail.com',
+      email: 'mailto:syedaliaskarizaidi1@gmail.com',
       telephone: '+92-319-2046516',
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'Project Inquiries',
-        email: 'syedaliaskrizaidi1@gmail.com',
+        email: 'syedaliaskarizaidi1@gmail.com',
         telephone: '+92-319-2046516',
         areaServed: 'Worldwide',
         availableLanguage: ['English', 'Urdu'],

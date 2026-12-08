@@ -91,7 +91,7 @@ _(Plus many smaller web and code demos, all available on [GitHub](https://github
 - **Twitter/X:** [@aliaskaridev](https://x.com/aliaskaridev)  
 - **Instagram:** [@aliaskaridev](https://www.instagram.com/aliaskaridev)  
 - **Facebook:** [facebook.com/aliaskaridev](https://www.facebook.com/aliaskaridev)  
-- **Email:** syedaliaskrizaidi1@gmail.com  
+- **Email:** syedaliaskarizaidi1@gmail.com  
 - **Agency:** [nexugemagency.com](http://www.nexugemagency.com)
 
 ---

@@ -19,7 +19,7 @@ import {
   VIEWPORT_OPTS,
 } from '@/components/motion/Primitives';
 
-const EMAIL = 'syedaliaskrizaidi1@gmail.com';
+const EMAIL = 'syedaliaskarizaidi1@gmail.com';
 const PHONE_DISPLAY = '+92 319 2046516';
 const PHONE_HREF = 'tel:+923192046516';
 
